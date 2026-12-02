@@ -13,7 +13,7 @@ class Robot(hardwareMap: HardwareMap) {
     val frontRightMotor = hardwareMap.dcMotor.get("front_right_drive")
     val backLeftMotor = hardwareMap.dcMotor.get("back_left_drive")
     val backRightMotor = hardwareMap.dcMotor.get("back_right_drive")
-
+    val intakeMotor = hardwareMap.dcMotor.get("intake")
     init {
         // motors on the left side are mounted mirrored, so reverse them so that positive power drives every wheel forward
         // if the robot spins or strafes when you push forward, flip which side is reversed here
@@ -32,7 +32,6 @@ class Robot(hardwareMap: HardwareMap) {
      * @param translationPower how fast to drive, 0.0 to 1.0
      * @param turnPower how fast to turn, -1.0 to 1.0, positive = clockwise
      */
-    val intakeMotor = hardwareMap.dcMotor.get("intake")
 
     fun setDrive(translationAngle: Double, translationPower: Double, turnPower: Double) {
         // calculate motor power for the diagonal wheel pairs
@@ -67,7 +66,7 @@ class Robot(hardwareMap: HardwareMap) {
     fun intakeTrigger(Power: Double) {
         intakeMotor.power = Power
     }
-    fun releaseBalls() {
-        intakeMotor.power = -0.1
+    fun releaseBalls(Power: Double) {
+        intakeMotor.power = -(Power/10)
     }
 }

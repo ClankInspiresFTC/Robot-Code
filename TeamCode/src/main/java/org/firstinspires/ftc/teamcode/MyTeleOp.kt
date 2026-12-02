@@ -32,6 +32,7 @@ class MyTeleOp : LinearOpMode() {
             val controlY = gamepad1.left_stick_y.toDouble()
             val rBumper = gamepad1.left_bumper
             val rTrigger = gamepad1.right_trigger
+            val lTrigger = gamepad1.left_trigger
             val turnAngle = atan2(controlY, controlX)
             val power = min(hypot(controlX, controlY), 1.0)
 
@@ -43,8 +44,8 @@ class MyTeleOp : LinearOpMode() {
             addRow("Power", "%.2f".format(power))
             addRow("Turn", "%.2f".format(turnAngle))
 
-            if (rBumper) {
-                robot.releaseBalls()
+            if (lTrigger.toDouble() > 0) {
+                robot.releaseBalls(lTrigger.toDouble())
             }
             robot.intakeTrigger(rTrigger.toDouble())
             robot.setDrive(turnAngle, power, gamepad1.right_stick_x.toDouble());
