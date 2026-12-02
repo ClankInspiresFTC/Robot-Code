@@ -67,6 +67,6 @@ class Robot(hardwareMap: HardwareMap) {
         intakeMotor.power = Power
     }
     fun releaseBalls(Power: Double) {
-        intakeMotor.power = -(Power/10)
+        intakeMotor.power = -(Power/2)
     }
 }
