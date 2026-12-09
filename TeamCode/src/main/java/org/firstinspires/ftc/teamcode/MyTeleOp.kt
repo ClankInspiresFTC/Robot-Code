@@ -58,7 +58,7 @@ class MyTeleOp : LinearOpMode() {
             //val rBumper = gamepad1.right_bumper
             //val rBumper2 = gamepad2.right_bumper
             //val lBumper = gamepad1.left_bumper
-            //val lBumper2 = gamepad2.left_bumper
+            //   val lBumper2 = gamepad2.left_bumper
 
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
                 if (lTrigger.toDouble() > lTrigger2.toDouble()) {
