@@ -18,19 +18,19 @@ class Robot(hardwareMap: HardwareMap) {
     val backRightMotor = hardwareMap.dcMotor.get("back_right_drive")
     val intakeMotor = hardwareMap.dcMotor.get("intake")
 
-    val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
+//    val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
     init {
-        pinpoint.setOffsets(-120.0, -160.0, DistanceUnit.MM);
-
-        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
-        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-
-        // Flip directions if pod counts go the wrong way when pushed forward/left
-        pinpoint.setEncoderDirections(
-            GoBildaPinpointDriver.EncoderDirection.FORWARD,
-            GoBildaPinpointDriver.EncoderDirection.FORWARD
-        );
+//        pinpoint.setOffsets(-120.0, -160.0, DistanceUnit.MM);
+//
+//        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
+//        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+//
+//        // Flip directions if pod counts go the wrong way when pushed forward/left
+//        pinpoint.setEncoderDirections(
+//            GoBildaPinpointDriver.EncoderDirection.FORWARD,
+//            GoBildaPinpointDriver.EncoderDirection.FORWARD
+//        );
 
         // motors on the left side are mounted mirrored, so reverse them so that positive power drives every wheel forward
         // if the robot spins or strafes when you push forward, flip which side is reversed here
