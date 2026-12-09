@@ -6,6 +6,9 @@ import org.firstinspires.ftc.robotcore.external.Telemetry
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.sqrt
+
 //import kotlin.math.PI
 //import kotlin.math.atan2
 
@@ -26,38 +29,37 @@ class MyTeleOp : LinearOpMode() {
         waitForStart()
 
         while (opModeIsActive()) {
-            // left stick drives/strafes, right stick x turns
-            // stick y is negative when pushed up, so flip it so forward is positive
-            val controlX = -gamepad1.left_stick_x.toDouble()
-            val controlY = gamepad1.left_stick_y.toDouble()
-            val rBumper = gamepad1.left_bumper
-            val rTrigger = gamepad1.right_trigger
+            val direction = atan2(
+                (-gamepad1.left_stick_y - gamepad2.left_stick_y).toDouble().coerceIn(-1.0, 1.0),
+                (gamepad1.left_stick_x + gamepad2.left_stick_x).toDouble().coerceIn(-1.0, 1.0)
+            )
+
+            val speed = (sqrt(
+                gamepad1.left_stick_y.toDouble().pow(2.0) + gamepad1.left_stick_x.toDouble()
+                    .pow(2.0)
+            ) + sqrt(
+                gamepad2.left_stick_y.toDouble().pow(2.0) + gamepad2.left_stick_x.toDouble()
+                    .pow(2.0)
+            )).coerceIn(0.0, 1.0)
+
+            val turnSpeed =
+                (gamepad1.right_stick_x.toDouble() + gamepad2.right_stick_x.toDouble()).coerceIn(
+                    -1.0,
+                    1.0
+                )
+
+            robot.setDrive(direction, speed, turnSpeed)
+
             val lTrigger = gamepad1.left_trigger
-            val turnAngle = atan2(controlY, controlX)
-            val power = min(hypot(controlX, controlY), 1.0)
-
-
-
-            robot.frontLeftMotor.power = controlX
-
-            addRow("Angle", "%.1f°".format(Math.toDegrees(gamepad1.right_stick_x.toDouble())))
-            addRow("Power", "%.2f".format(power))
-            addRow("Turn", "%.2f".format(turnAngle))
-
             if (lTrigger.toDouble() > 0) {
                 robot.releaseBalls(lTrigger.toDouble())
             }
-            robot.intakeTrigger(rTrigger.toDouble())
-            robot.setDrive(turnAngle, power, gamepad1.right_stick_x.toDouble());
+            robot.intakeTrigger(lTrigger.toDouble())
+
 
         }
 
         robot.setDrive(0.0, 0.0, 0.0)
-    }
-
-    // label on the left, value pushed to the right, like a settings row
-    private fun addRow(label: String, value: String) {
-        telemetry.addLine(label.padEnd(ROW_WIDTH - value.length) + value)
     }
 
     companion object {
