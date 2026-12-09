@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+
 
 class Robot(hardwareMap: HardwareMap) {
     val frontLeftMotor = hardwareMap.dcMotor.get("front_left_drive")
@@ -14,13 +17,29 @@ class Robot(hardwareMap: HardwareMap) {
     val backLeftMotor = hardwareMap.dcMotor.get("back_left_drive")
     val backRightMotor = hardwareMap.dcMotor.get("back_right_drive")
     val intakeMotor = hardwareMap.dcMotor.get("intake")
+
+    val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
+
     init {
+        pinpoint.setOffsets(-120.0, -160.0, DistanceUnit.MM);
+
+        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
+        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+
+        // Flip directions if pod counts go the wrong way when pushed forward/left
+        pinpoint.setEncoderDirections(
+            GoBildaPinpointDriver.EncoderDirection.FORWARD,
+            GoBildaPinpointDriver.EncoderDirection.FORWARD
+        );
+
         // motors on the left side are mounted mirrored, so reverse them so that positive power drives every wheel forward
         // if the robot spins or strafes when you push forward, flip which side is reversed here
         frontLeftMotor.direction = DcMotorSimple.Direction.REVERSE
         backLeftMotor.direction = DcMotorSimple.Direction.REVERSE
         frontRightMotor.direction = DcMotorSimple.Direction.FORWARD
         backRightMotor.direction = DcMotorSimple.Direction.FORWARD
+
+        intakeMotor.direction = DcMotorSimple.Direction.FORWARD
 
         for (motor in listOf(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
