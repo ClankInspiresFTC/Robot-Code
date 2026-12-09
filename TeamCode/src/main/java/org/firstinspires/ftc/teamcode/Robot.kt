@@ -19,7 +19,8 @@ class Robot(hardwareMap: HardwareMap) {
     val intakeMotor = hardwareMap.dcMotor.get("intake")
 
     val shooter = hardwareMap.dcMotor.get("shooter")
-    val transfer = hardwareMap.dcMotor.get("transfer")
+   // val transfer = hardwareMap.dcMotor.get("transfer")
+   // val flower = hardwareMap.dcMotor.get("servo")
 
 //    val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
@@ -91,7 +92,10 @@ class Robot(hardwareMap: HardwareMap) {
     fun releaseBalls(Power: Double) {
         shooter.power = -(Power/2)
     }
-    fun transfer(Power: Double) {
-        transfer.power = -(Power / 2)
-    }
+    //fun transfer(Power: Double) {
+    //    transfer.power = -(Power / 2)
+    //}
+    //fun flower(Power: Double) {
+     //   flower.power = -(Power / 2)
+    //}
 }

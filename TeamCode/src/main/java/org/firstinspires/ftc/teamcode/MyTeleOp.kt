@@ -49,12 +49,43 @@ class MyTeleOp : LinearOpMode() {
                 )
 
             robot.setDrive(direction, speed, turnSpeed)
-
+            var biggerLT = 0.0
+            var biggerRT = 0.0
             val lTrigger = gamepad1.left_trigger
-            if (lTrigger.toDouble() > 0) {
-                robot.releaseBalls(lTrigger.toDouble())
+            val lTrigger2 = gamepad2.left_trigger
+            val rTrigger = gamepad1.right_trigger
+            val rTrigger2 = gamepad2.right_trigger
+            //val rBumper = gamepad1.right_bumper
+            //val rBumper2 = gamepad2.right_bumper
+            //val lBumper = gamepad1.left_bumper
+            //val lBumper2 = gamepad2.left_bumper
+
+            if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
+                if (lTrigger.toDouble() > lTrigger2.toDouble()) {
+                    biggerLT = lTrigger.toDouble()
+                }
+                if (lTrigger2.toDouble() > lTrigger.toDouble()) {
+                    biggerLT = lTrigger2.toDouble()
+                }
+                robot.releaseBalls(biggerLT.toDouble())
             }
-            robot.intakeTrigger(lTrigger.toDouble())
+
+            if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
+                if (rTrigger.toDouble() > rTrigger2.toDouble()) {
+                    biggerRT = rTrigger.toDouble()
+                }
+                if (rTrigger2.toDouble() > rTrigger.toDouble()) {
+                    biggerRT = rTrigger2.toDouble()
+                }
+                robot.intakeTrigger(biggerRT.toDouble())
+            }
+
+            //if (rBumper || rBumper2) {
+            //    robot.transfer(1.0)
+            //}
+            //if (lBumper || lBumper2) {
+            //    robot.flower(1.0)
+            //}
 
 
         }
