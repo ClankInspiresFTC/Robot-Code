@@ -13,12 +13,10 @@ import kotlin.math.PI
 @Autonomous(name = "MyAutonomous", group = "Autonomous")
 class MyAutonomous : LinearOpMode() {
 
-    private val runtime = ElapsedTime()
-
     override fun runOpMode() {
-        val robot = Robot(hardwareMap)
-            // TODO: pull your hardware out of the hardwareMap here, for example
-        // val leftDrive = hardwareMap.get(DcMotor::class.java, "leftDrive")
+        val opModeIsActiveFn = { opModeIsActive() }
+        val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
+        val runtime = ElapsedTime()
 
         telemetry.addLine("Initialized - waiting for start")
         telemetry.update()
@@ -29,19 +27,13 @@ class MyAutonomous : LinearOpMode() {
         if (isStopRequested) {
             return
         }
-        while(opModeIsActive()) {
-            for(time in 1..5000){
-//                DcMotor.RunMode.STOP_AND_RESET_ENCODER
-                robot.setDrive(0.0, 1.0, 0.0)
 
-            }
-            println((time/10000)*10)
-            if(time>30000){
-                break
-            }
+        robot.driveForwardWithEncoders(1000, runtime, 5)
+        robot.turnWithGyroscope(90.0, runtime, 5)
+        robot.driveForwardWithEncoders(1000, runtime, 5)
+        robot.turnWithGyroscope(180.0, runtime, 5)
+        robot.
 
-//          robot.shootingMotor(on, ???)
-        }
         telemetry.addData("Runtime", "%.2f s", runtime.seconds())
         telemetry.update()
     }

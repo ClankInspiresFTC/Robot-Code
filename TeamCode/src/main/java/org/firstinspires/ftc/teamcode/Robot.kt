@@ -1,23 +1,34 @@
 package org.firstinspires.ftc.teamcode
 
-import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import com.qualcomm.robotcore.hardware.IMU
+import com.qualcomm.robotcore.util.ElapsedTime
+import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sign
 import kotlin.math.sin
 
 
-class Robot(hardwareMap: HardwareMap) {
-    val frontLeftMotor = hardwareMap.dcMotor.get("front_left_drive")
-    val frontRightMotor = hardwareMap.dcMotor.get("front_right_drive")
-    val backLeftMotor = hardwareMap.dcMotor.get("back_left_drive")
-    val backRightMotor = hardwareMap.dcMotor.get("back_right_drive")
-    val intakeMotor = hardwareMap.dcMotor.get("intake")
+class Robot(
+    hardwareMap: HardwareMap,
+    val opModeActiveFn: () -> Boolean,
+    val telemetry: Telemetry
+) {
+    val frontLeft = hardwareMap.dcMotor.get("front_left_drive")
+    val frontRight = hardwareMap.dcMotor.get("front_right_drive")
+    val backLeft = hardwareMap.dcMotor.get("back_left_drive")
+    val backRight = hardwareMap.dcMotor.get("back_right_drive")
+    val intake = hardwareMap.dcMotor.get("intake")
 
+    val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter = hardwareMap.dcMotor.get("shooter")
    // val transfer = hardwareMap.dcMotor.get("transfer")
    // val flower = hardwareMap.dcMotor.get("servo")
@@ -36,26 +47,173 @@ class Robot(hardwareMap: HardwareMap) {
 //            GoBildaPinpointDriver.EncoderDirection.FORWARD
 //        );
 
-        // motors on the left side are mounted mirrored, so reverse them so that positive power drives every wheel forward
-        // if the robot spins or strafes when you push forward, flip which side is reversed here
-        frontLeftMotor.direction = DcMotorSimple.Direction.REVERSE
-        backLeftMotor.direction = DcMotorSimple.Direction.REVERSE
-        frontRightMotor.direction = DcMotorSimple.Direction.FORWARD
-        backRightMotor.direction = DcMotorSimple.Direction.FORWARD
 
-        intakeMotor.direction = DcMotorSimple.Direction.FORWARD
+        frontLeft.direction = DcMotorSimple.Direction.REVERSE
+        backLeft.direction = DcMotorSimple.Direction.REVERSE
+        frontRight.direction = DcMotorSimple.Direction.FORWARD
+        backRight.direction = DcMotorSimple.Direction.FORWARD
 
-        for (motor in listOf(frontLeftMotor, frontRightMotor, backLeftMotor, backRightMotor)) {
+        intake.direction = DcMotorSimple.Direction.FORWARD
+        shooter.direction = DcMotorSimple.Direction.REVERSE
+
+        for (motor in listOf(frontLeft, frontRight, backLeft, backRight)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
+            motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         }
+
+        val imuParams = RevHubOrientationOnRobot(LogoFacingDirection.UP, UsbFacingDirection.BACKWARD)
+        imu.initialize(IMU.Parameters(imuParams))
+
+        imu.resetYaw()
     }
+
+
+    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+        frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        backRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+
+        frontLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
+        backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        frontLeft.targetPosition = targetPosition
+        frontRight.targetPosition = targetPosition
+        backLeft.targetPosition = targetPosition
+        backRight.targetPosition = targetPosition
+
+        frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
+        backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
+
+        frontLeft.power = 0.5
+        frontRight.power = 0.5
+        backLeft.power = 0.5
+        backRight.power = 0.5
+
+        runtime.reset()
+        while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
+
+            telemetry.addData("FL Current Position", frontLeft.currentPosition)
+            telemetry.addData("FR Current Position", frontRight.currentPosition)
+            telemetry.addData("BL Current Position", backLeft.currentPosition)
+            telemetry.addData("BR Current Position", backRight.currentPosition)
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+
+        backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        backLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+        backRight.power = 0.0
+        backLeft.power = 0.0
+    }
+
+    fun anyMotorIsBusy(): Boolean {
+        return frontLeft.isBusy || frontRight.isBusy || backLeft.isBusy || backRight.isBusy
+    }
+
+    /**
+        positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn.
+        This is the same direction as arctangent
+     */
+    fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
+        backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+        frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
+
+        runtime.reset()
+
+        while (opModeActiveFn() && runtime.seconds() < timeSeconds) {
+
+            val yaw   = imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES)
+            val error = angleError(targetAngleDeg, yaw)
+
+            telemetry.addData("Yaw", "%.1f°", yaw)
+            telemetry.addData("Error", "%.1f°", error)
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+
+            if (abs(error) <= TOLERANCE_DEG) break // done!
+
+            // P-control: power scales with error, so it slows down as it approaches
+            var power = KP * error
+
+            // clamp to max, but keep a floor so we don't creep forever / stall
+            power = power.coerceIn(-MAX_POWER, MAX_POWER)
+            if (abs(power) < MIN_POWER) power = MIN_POWER * sign(error)
+
+            telemetry.addData("Turn Power", power)
+
+            telemetry.addData("backLeft.power", backLeft.power)
+            telemetry.addData("frontLeft.power", frontLeft.power)
+            telemetry.addData("backRight.power", backRight.power)
+            telemetry.addData("frontRight.power", frontRight.power)
+
+            backLeft.power = -power
+            frontLeft.power = -power
+            backRight.power = power
+            frontRight.power = power
+        }
+
+        backLeft.power = 0.0
+        backRight.power = 0.0
+        frontLeft.power = 0.0
+        frontRight.power = 0.0
+    }
+
+    // shortest-path error, always in -180..180 so we never turn the long way around
+    private fun angleError(target: Double, current: Double): Double {
+        var e = (target - current) % 360.0
+        if (e > 180.0)  e -= 360.0
+        if (e < -180.0) e += 360.0
+        return e
+    }
+    companion object {
+        const val TOLERANCE_DEG = 1.0   // stop within this many degrees
+        const val KP           = 0.02  // proportional gain
+        const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
+        const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
+    }
+    fun shootForTime(runtime: ElapsedTime, timeSpinningUp: Int, timeShooting: Int){
+
+        runtime.reset()
+        shooter.power = 1.0
+        while(opModeActiveFn() && runtime.seconds() < timeSpinningUp){
+            telemetry.addLine("Shooter Spinning up")
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+
+        runtime.reset()
+        intake.power = 1.0
+        shooter.power = 1.0
+//        transfer.power = 1.0
+        while(opModeActiveFn() && runtime.seconds() < timeShooting) {
+            telemetry.addLine("Shooter")
+            telemetry.addData("Time Elapsed", runtime.seconds())
+            telemetry.update()
+        }
+
+        shooter.power = 0.0
+        intake.power = 0.0
+//        transfer.power = 1.0
+    }
+
 
     /**
      * @param translationAngle direction to drive in radians, 0 = right, PI/2 = forward
      * @param translationPower how fast to drive, 0.0 to 1.0
      * @param turnPower how fast to turn, -1.0 to 1.0, positive = clockwise
      */
-
     fun setDrive(translationAngle: Double, translationPower: Double, turnPower: Double) {
         // calculate motor power for the diagonal wheel pairs
         // A/D = front left + back right, B/C = front right + back left
@@ -80,17 +238,17 @@ class Robot(hardwareMap: HardwareMap) {
         }
 
         // set the motors, and divide them by turningScale to make sure none of them go over the top, which would alter the translation angle
-        frontLeftMotor.power = (ADPower + turnPower) / turningScale
-        backLeftMotor.power = (BCPower + turnPower) / turningScale
-        frontRightMotor.power = (BCPower - turnPower) / turningScale
-        backRightMotor.power = (ADPower - turnPower) / turningScale
+        frontLeft.power = (ADPower + turnPower) / turningScale
+        backLeft.power = (BCPower + turnPower) / turningScale
+        frontRight.power = (BCPower - turnPower) / turningScale
+        backRight.power = (ADPower - turnPower) / turningScale
     }
 
-    fun intakeTrigger(Power: Double) {
-        intakeMotor.power = Power
+    fun intakeTrigger(power: Double) {
+        intake.power = power
     }
-    fun releaseBalls(Power: Double) {
-        shooter.power = -(Power/2)
+    fun shootBalls(power: Double) {
+        shooter.power = power
     }
     //fun transfer(Power: Double) {
     //    transfer.power = -(Power / 2)

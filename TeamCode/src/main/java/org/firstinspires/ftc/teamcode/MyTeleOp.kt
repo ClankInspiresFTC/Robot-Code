@@ -2,10 +2,9 @@ package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
+import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import kotlin.math.atan2
-import kotlin.math.hypot
-import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -17,7 +16,8 @@ import kotlin.math.sqrt
 class MyTeleOp : LinearOpMode() {
 
     override fun runOpMode() {
-        val robot = Robot(hardwareMap)
+        val opModeIsActiveFn = { opModeIsActive() }
+        val robot = Robot(hardwareMap, opModeIsActiveFn, telemetry)
 
         // send telemetry to both the driver station and FTC Dashboard (192.168.43.1:8080/dash on a Control Hub)
         // monospace so the padded rows below line up into a label column and a value column
@@ -29,6 +29,9 @@ class MyTeleOp : LinearOpMode() {
         waitForStart()
 
         while (opModeIsActive()) {
+
+
+            ///////////// DRIVE CODE!
             val direction = atan2(
                 (-gamepad1.left_stick_y - gamepad2.left_stick_y).toDouble().coerceIn(-1.0, 1.0),
                 (gamepad1.left_stick_x + gamepad2.left_stick_x).toDouble().coerceIn(-1.0, 1.0)
@@ -49,17 +52,23 @@ class MyTeleOp : LinearOpMode() {
                 )
 
             robot.setDrive(direction, speed, turnSpeed)
+
+            /////////// END OF DRIVE CODE!
+
             var biggerLT = 0.0
             var biggerRT = 0.0
+
             val lTrigger = gamepad1.left_trigger
             val lTrigger2 = gamepad2.left_trigger
             val rTrigger = gamepad1.right_trigger
             val rTrigger2 = gamepad2.right_trigger
-            //val rBumper = gamepad1.right_bumper
-            //val rBumper2 = gamepad2.right_bumper
-            //val lBumper = gamepad1.left_bumper
-            //   val lBumper2 = gamepad2.left_bumper
 
+            val rBumper = gamepad1.right_bumper
+            val rBumper2 = gamepad2.right_bumper
+            val lBumper = gamepad1.left_bumper
+            val lBumper2 = gamepad2.left_bumper
+
+            //////////////////// SHOOTER CODE / OUTTAKE CODE
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
                 if (lTrigger.toDouble() > lTrigger2.toDouble()) {
                     biggerLT = lTrigger.toDouble()
@@ -67,9 +76,12 @@ class MyTeleOp : LinearOpMode() {
                 if (lTrigger2.toDouble() > lTrigger.toDouble()) {
                     biggerLT = lTrigger2.toDouble()
                 }
-                robot.releaseBalls(biggerLT.toDouble())
+                robot.shootBalls(biggerLT)
+            }else{
+                robot.shootBalls(0.0)
             }
 
+            //////////////////// INTAKE CODE
             if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
                 if (rTrigger.toDouble() > rTrigger2.toDouble()) {
                     biggerRT = rTrigger.toDouble()
@@ -77,7 +89,9 @@ class MyTeleOp : LinearOpMode() {
                 if (rTrigger2.toDouble() > rTrigger.toDouble()) {
                     biggerRT = rTrigger2.toDouble()
                 }
-                robot.intakeTrigger(biggerRT.toDouble())
+                robot.intakeTrigger(biggerRT)
+            }else{
+                robot.intakeTrigger(0.0)
             }
 
             //if (rBumper || rBumper2) {
@@ -93,7 +107,13 @@ class MyTeleOp : LinearOpMode() {
         robot.setDrive(0.0, 0.0, 0.0)
     }
 
-    companion object {
-        private const val ROW_WIDTH = 24
+    fun max(a: Double, b: Double): Double {
+        var max = Double.MIN_VALUE
+        if (a > b) {
+            max = a
+        }else if (b >= a) {
+            max = b
+        }
+        return max
     }
 }
