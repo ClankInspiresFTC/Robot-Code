@@ -22,6 +22,8 @@ class Robot(
     val opModeActiveFn: () -> Boolean,
     val telemetry: Telemetry
 ) {
+    val runtime = ElapsedTime();
+
     val frontLeft = hardwareMap.dcMotor.get("front_left_drive")
     val frontRight = hardwareMap.dcMotor.get("front_right_drive")
     val backLeft = hardwareMap.dcMotor.get("back_left_drive")
@@ -30,6 +32,7 @@ class Robot(
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter = hardwareMap.dcMotor.get("shooter")
+
    // val transfer = hardwareMap.dcMotor.get("transfer")
    // val flower = hardwareMap.dcMotor.get("servo")
 
@@ -68,7 +71,7 @@ class Robot(
     }
 
 
-    fun driveForwardWithEncoders(targetPosition: Int, runtime: ElapsedTime, timeSeconds: Int){
+    fun driveForwardWithEncoders(targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -124,7 +127,7 @@ class Robot(
         positive angle is to the left, So 90 degrees is a left turn and -90 is a right turn.
         This is the same direction as arctangent
      */
-    fun turnWithGyroscope(targetAngleDeg: Double, runtime: ElapsedTime, timeSeconds: Int) {
+    fun turnWithGyroscope(targetAngleDeg: Double, timeSeconds: Int) {
         backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
@@ -183,7 +186,7 @@ class Robot(
         const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
         const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
     }
-    fun shootForTime(runtime: ElapsedTime, timeSpinningUp: Int, timeShooting: Int){
+    fun shootForTime(timeSpinningUp: Int, timeShooting: Int){
 
         runtime.reset()
         shooter.power = 1.0
