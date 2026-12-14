@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "MyAutonomous", group = "Autonomous")
+@Autonomous(name = "MyAutonomousOne", group = "Autonomous")
 class MyAutonomousOne : LinearOpMode() {
 
     override fun runOpMode() {
