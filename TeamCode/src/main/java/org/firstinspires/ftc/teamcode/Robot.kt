@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode
 
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection
@@ -10,6 +11,8 @@ import com.qualcomm.robotcore.hardware.IMU
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
@@ -40,16 +43,17 @@ class Robot(
 
     init {
 //        pinpoint.setOffsets(-120.0, -160.0, DistanceUnit.MM);
-//
-//        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
+
+        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
 //        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-//
-//        // Flip directions if pod counts go the wrong way when pushed forward/left
+
+        // Flip directions if pod counts go the wrong way when pushed forward/left
 //        pinpoint.setEncoderDirections(
 //            GoBildaPinpointDriver.EncoderDirection.FORWARD,
 //            GoBildaPinpointDriver.EncoderDirection.FORWARD
-//        );
+//        )
 
+//        pinpoint.resetPosAndIMU()
 
         frontLeft.direction = DcMotorSimple.Direction.REVERSE
         backLeft.direction = DcMotorSimple.Direction.REVERSE
@@ -73,6 +77,80 @@ class Robot(
     enum class CardinalDirection{
         FORWARD, BACKWARD, LEFT, RIGHT
     }
+
+    /**
+     * Drive to a field-relative target pose using P control on all three axes.
+     *
+     * @param targetX        target X in mm
+     * @param targetY        target Y in mm
+     * @param targetHeading  target heading in radians
+     */
+//    fun driveWithOdometry(targetXPos: Double, targetYPos: Double, targetHeading: Double) {
+//        val tolPos     = 5.0      // mm
+//        val tolHeading = 0.02     // rad (~1.1°)
+//
+//        val kPpos     = 0.005     // (motor power / mm)
+//        val kPheading = 0.5       // (motor power / rad) — start ~0.5, tune up
+//        val maxPower  = 0.8
+//
+//        while (opModeActiveFn()) {
+//            pinpoint.update()
+//
+//            val pose = pinpoint.getPosition()
+//            val curX = pose.getX(DistanceUnit.MM)
+//            val curY = pose.getY(DistanceUnit.MM)
+//            val curH = pose.getHeading(AngleUnit.RADIANS)  // or pose.heading if you use Pose2D directly
+//
+//            val errX = targetXPos - curX
+//            val errY = targetYPos - curY
+//            var errH = targetHeading - curH
+//
+//            // wrap heading error to [-PI, PI] so a -179° error becomes +1° instead
+//            errH = ((errH + PI) % (2 * PI) + 2 * PI) % (2 * PI) - PI
+//
+//            val atTarget = abs(errX) < tolPos &&
+//                    abs(errY) < tolPos &&
+//                    abs(errH) < tolHeading
+//            if (atTarget) break
+//
+//            // ---- field-relative command ----
+//            val driveForward = (kPpos * errY).coerceIn(-maxPower, maxPower)
+//            val driveStrafe  = (kPpos * errX).coerceIn(-maxPower, maxPower)
+//            val driveTurn    = (kPheading * errH).coerceIn(-maxPower, maxPower)
+//
+//            // rotate the field-relative (forward, strafe) into robot frame
+//            val cosH = cos(curH)
+//            val sinH = sin(curH)
+//            val robotForward =  driveForward * cosH + driveStrafe * sinH
+//            val robotStrafe  = -driveForward * sinH + driveStrafe * cosH
+//
+//            setMecanumPower(robotForward, robotStrafe, driveTurn)
+//
+//            telemetry.addData("curX", curX)
+//            telemetry.addData("curY", curY)
+//            telemetry.addData("curH", Math.toDegrees(curH))
+//            telemetry.addData("errX", errX)
+//            telemetry.addData("errY", errY)
+//            telemetry.addData("errH (deg)", Math.toDegrees(errH))
+//            telemetry.update()
+//        }
+//
+//        setMecanumPower(0.0, 0.0, 0.0)
+//    }
+//
+//    private fun setMecanumPower(forward: Double, strafe: Double, turn: Double) {
+//        val lf = forward + strafe + turn
+//        val rf = forward - strafe - turn
+//        val lb = forward - strafe + turn
+//        val rb = forward + strafe - turn
+//
+//        val max = listOf(lf, rf, lb, rb).maxOf { abs(it) }.coerceAtLeast(1.0)
+//        frontLeft.power = lf / max
+//        frontRight.power = rf / max
+//        backLeft.power = lb / max
+//        backRight.power = rb / max
+//    }
+
 
     fun driveWithEncoders(direction: Robot.CardinalDirection, targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
