@@ -27,17 +27,24 @@ class MyAutonomous : LinearOpMode() {
         //robot.turnWithGyroscope(90.0, 5)
         //robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
         //robot.turnWithGyroscope(180.0, 5)
-        //robot.shootForTime(1, 2)
+        robot.shootForTime(1, 2)
 
 
+        //robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
+        //robot.turnWithGyroscope(90.0, 5)
+        //robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
+        //robot.turnWithGyroscope(180.0, 4)
+        //robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
+        //robot.turnWithGyroscope(270.0, 5)
+        //robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
+
+
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 250, 5)
+        //transfer intake function
+        robot.shootForTime(1, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 250, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
-        robot.turnWithGyroscope(90.0, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
-        robot.turnWithGyroscope(180.0, 4)
-        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
-        robot.turnWithGyroscope(270.0, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
-
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 250, 5)
 
 
 
