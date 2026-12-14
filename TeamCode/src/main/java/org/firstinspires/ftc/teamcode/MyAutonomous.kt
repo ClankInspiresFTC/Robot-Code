@@ -23,10 +23,24 @@ class MyAutonomous : LinearOpMode() {
             return
         }
 
+        //robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
+        //robot.turnWithGyroscope(90.0, 5)
+        //robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
+        //robot.turnWithGyroscope(180.0, 5)
+        //robot.shootForTime(1, 2)
+
+
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
         robot.turnWithGyroscope(90.0, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
+        robot.turnWithGyroscope(180.0, 4)
+        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1500, 5)
+        robot.turnWithGyroscope(270.0, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
-        robot.turnWithGyroscope(180.0, 5)
-        robot.shootForTime(1, 2)
+
+
+
+
+
     }
 }

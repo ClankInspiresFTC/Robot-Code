@@ -64,6 +64,7 @@ class MyTeleOp : LinearOpMode() {
             val rTrigger2 = gamepad2.right_trigger
 
             val yButton = gamepad1.y
+            val yButton2 = gamepad2.y
 
             val rBumper = gamepad1.right_bumper
             val rBumper2 = gamepad2.right_bumper
@@ -84,7 +85,7 @@ class MyTeleOp : LinearOpMode() {
             }
 
             //////////////////// INTAKE CODE
-            if (!yButton) {
+            if (!yButton || !yButton2) {
                 if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
                     if (rTrigger.toDouble() > rTrigger2.toDouble()) {
                         biggerRT = rTrigger.toDouble()
