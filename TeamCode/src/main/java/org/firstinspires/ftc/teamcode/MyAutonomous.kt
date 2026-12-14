@@ -3,12 +3,8 @@ package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import com.qualcomm.robotcore.hardware.DcMotor
-import com.qualcomm.robotcore.util.ElapsedTime
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
-
-import kotlin.math.PI
 
 @Autonomous(name = "MyAutonomous", group = "Autonomous")
 class MyAutonomous : LinearOpMode() {
@@ -27,9 +23,9 @@ class MyAutonomous : LinearOpMode() {
             return
         }
 
-        robot.driveForwardWithEncoders(1000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
         robot.turnWithGyroscope(90.0, 5)
-        robot.driveForwardWithEncoders(1000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
         robot.turnWithGyroscope(180.0, 5)
         robot.shootForTime(1, 2)
     }

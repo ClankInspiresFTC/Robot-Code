@@ -70,8 +70,11 @@ class Robot(
         imu.resetYaw()
     }
 
+    enum class CardinalDirection{
+        FORWARD, BACKWARD, LEFT, RIGHT
+    }
 
-    fun driveForwardWithEncoders(targetPosition: Int, timeSeconds: Int){
+    fun driveWithEncoders(direction: Robot.CardinalDirection, targetPosition: Int, timeSeconds: Int){
         frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         frontRight.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
         backLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -82,10 +85,32 @@ class Robot(
         backLeft.mode = DcMotor.RunMode.RUN_USING_ENCODER
         backRight.mode = DcMotor.RunMode.RUN_USING_ENCODER
 
-        frontLeft.targetPosition = targetPosition
-        frontRight.targetPosition = targetPosition
-        backLeft.targetPosition = targetPosition
-        backRight.targetPosition = targetPosition
+        when(direction){
+            CardinalDirection.FORWARD -> {
+                frontLeft.targetPosition = targetPosition
+                frontRight.targetPosition = targetPosition
+                backLeft.targetPosition = targetPosition
+                backRight.targetPosition = targetPosition
+            }
+            CardinalDirection.BACKWARD -> {
+                frontLeft.targetPosition = -targetPosition
+                frontRight.targetPosition = -targetPosition
+                backLeft.targetPosition = -targetPosition
+                backRight.targetPosition = -targetPosition
+            }
+            CardinalDirection.LEFT -> {
+                frontLeft.targetPosition = -targetPosition
+                frontRight.targetPosition = targetPosition
+                backLeft.targetPosition = targetPosition
+                backRight.targetPosition = -targetPosition
+            }
+            CardinalDirection.RIGHT -> {
+                frontLeft.targetPosition = targetPosition
+                frontRight.targetPosition = -targetPosition
+                backLeft.targetPosition = -targetPosition
+                backRight.targetPosition = targetPosition
+            }
+        }
 
         frontLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
         frontRight.mode = DcMotor.RunMode.RUN_TO_POSITION
