@@ -42,9 +42,9 @@ class MyAutonomous : LinearOpMode() {
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 250, 5)
         //transfer intake function
         robot.shootForTime(1, 2)
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 250, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 1000, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 250, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
 
 
 
