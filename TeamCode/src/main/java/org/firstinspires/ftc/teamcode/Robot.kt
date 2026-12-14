@@ -250,6 +250,9 @@ class Robot(
     fun intakeTrigger(power: Double) {
         intake.power = power
     }
+    fun intakeReverseTrigger() {
+        intake.power = -0.5
+    }
     fun shootBalls(power: Double) {
         shooter.power = power
     }

@@ -63,6 +63,8 @@ class MyTeleOp : LinearOpMode() {
             val rTrigger = gamepad1.right_trigger
             val rTrigger2 = gamepad2.right_trigger
 
+            val yButton = gamepad1.y
+
             val rBumper = gamepad1.right_bumper
             val rBumper2 = gamepad2.right_bumper
             val lBumper = gamepad1.left_bumper
@@ -82,17 +84,22 @@ class MyTeleOp : LinearOpMode() {
             }
 
             //////////////////// INTAKE CODE
-            if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
-                if (rTrigger.toDouble() > rTrigger2.toDouble()) {
-                    biggerRT = rTrigger.toDouble()
+            if (!yButton) {
+                if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
+                    if (rTrigger.toDouble() > rTrigger2.toDouble()) {
+                        biggerRT = rTrigger.toDouble()
+                    }
+                    if (rTrigger2.toDouble() > rTrigger.toDouble()) {
+                        biggerRT = rTrigger2.toDouble()
+                    }
+                    robot.intakeTrigger(biggerRT)
+                }else{
+                    robot.intakeTrigger(0.0)
                 }
-                if (rTrigger2.toDouble() > rTrigger.toDouble()) {
-                    biggerRT = rTrigger2.toDouble()
-                }
-                robot.intakeTrigger(biggerRT)
             }else{
-                robot.intakeTrigger(0.0)
+                robot.intakeReverseTrigger()
             }
+
 
             //if (rBumper || rBumper2) {
             //    robot.transfer(1.0)
