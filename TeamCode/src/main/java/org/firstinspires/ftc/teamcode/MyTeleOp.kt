@@ -66,6 +66,12 @@ class MyTeleOp : LinearOpMode() {
             val yButton = gamepad1.y
             val yButton2 = gamepad2.y
 
+            val xButton = gamepad1.x
+            val xButton2 = gamepad2.x
+
+            val aButton = gamepad1.a
+            val aButton2 = gamepad2.a
+
             val rBumper = gamepad1.right_bumper
             val rBumper2 = gamepad2.right_bumper
             val lBumper = gamepad1.left_bumper
@@ -99,6 +105,16 @@ class MyTeleOp : LinearOpMode() {
                 }
             }else{
                 robot.intakeReverseTrigger()
+            }
+
+            //////////////////// FLOWER INTAKE CODE
+            if (xButton || xButton2) {
+                robot.flower.setPosition(robot.flower.getPosition() + 0.1)
+v
+            }
+            if (aButton || aButton2) {
+                robot.flower.setPosition(robot.flower.getPosition() - 0.1)
+
             }
 
 

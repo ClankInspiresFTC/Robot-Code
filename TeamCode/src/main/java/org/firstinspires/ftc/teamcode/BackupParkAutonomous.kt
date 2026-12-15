@@ -30,6 +30,9 @@ class BackupParkAutonomous : LinearOpMode() {
         //robot.shootForTime(1, 2)
 
 
+
+        //goes from next to a pollen thing a bit forward then to the left as a backup option for automonomous
+
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.RIGHT, 1000, 5)
 

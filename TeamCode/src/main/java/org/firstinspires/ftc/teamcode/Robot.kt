@@ -18,6 +18,8 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sign
 import kotlin.math.sin
+import com.qualcomm.robotcore.hardware.Servo
+
 
 
 class Robot(
@@ -31,13 +33,13 @@ class Robot(
     val frontRight = hardwareMap.dcMotor.get("front_right_drive")
     val backLeft = hardwareMap.dcMotor.get("back_left_drive")
     val backRight = hardwareMap.dcMotor.get("back_right_drive")
-    val intake = hardwareMap.dcMotor.get("intake")
+    //val intake = hardwareMap.dcMotor.get("intake")
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter = hardwareMap.dcMotor.get("shooter")
 
    // val transfer = hardwareMap.dcMotor.get("transfer")
-   // val flower = hardwareMap.dcMotor.get("servo")
+    val flower = hardwareMap.servo.get("flower")
 
 //    val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
@@ -60,7 +62,7 @@ class Robot(
         frontRight.direction = DcMotorSimple.Direction.FORWARD
         backRight.direction = DcMotorSimple.Direction.FORWARD
 
-        intake.direction = DcMotorSimple.Direction.FORWARD
+        //intake.direction = DcMotorSimple.Direction.FORWARD
         shooter.direction = DcMotorSimple.Direction.REVERSE
 
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight)) {
@@ -300,7 +302,7 @@ class Robot(
         }
 
         runtime.reset()
-        intake.power = 1.0
+        //intake.power = 1.0
         shooter.power = 1.0
 //        transfer.power = 1.0
         while(opModeActiveFn() && runtime.seconds() < timeShooting) {
@@ -310,7 +312,7 @@ class Robot(
         }
 
         shooter.power = 0.0
-        intake.power = 0.0
+        //intake.power = 0.0
 //        transfer.power = 1.0
     }
 
@@ -351,10 +353,10 @@ class Robot(
     }
 
     fun intakeTrigger(power: Double) {
-        intake.power = power
+        //intake.power = power
     }
     fun intakeReverseTrigger() {
-        intake.power = -0.5
+        ///intake.power = -0.5
     }
     fun shootBalls(power: Double) {
         shooter.power = power
