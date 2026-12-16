@@ -108,14 +108,12 @@ class MyTeleOp : LinearOpMode() {
             }
 
             //////////////////// FLOWER INTAKE CODE
-            if (xButton || xButton2) {
-                robot.flower.setPosition(robot.flower.getPosition() + 0.1)
-v
-            }
-            if (aButton || aButton2) {
-                robot.flower.setPosition(robot.flower.getPosition() - 0.1)
-
-            }
+//            if (xButton || xButton2) {
+//                robot.flower.position += 0.1
+//            }
+//            if (aButton || aButton2) {
+//                robot.flower.position -= 0.1
+//            }
 
 
             //if (rBumper || rBumper2) {
