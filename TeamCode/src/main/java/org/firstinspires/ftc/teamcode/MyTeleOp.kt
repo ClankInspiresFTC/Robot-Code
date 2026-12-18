@@ -112,17 +112,21 @@ class MyTeleOp : LinearOpMode() {
 
             //////////////////// FLOWER INTAKE CODE
             if (xButton || xButton2) {
-                robot.flower.position = 0.4;
+                robot.flower.position = 0.46;
             }
             if (aButton || aButton2) {
-                robot.flower.position = 0.5;
+                robot.flower.position = 0.48;
             }
             if (yButton || yButton2) {
-                robot.flower.position = 0.6;
+                robot.flower.position = 0.50;
             }
             if (bButton || bButton2) {
-                robot.flower.position = 1.0;
+                robot.flower.position = 0.52;
             }
+
+
+            telemetry.addData("position", robot.flower.position)
+            telemetry.update()
 
             //////////////////// TRANSFER CODE
             if(lBumper || lBumper2){
