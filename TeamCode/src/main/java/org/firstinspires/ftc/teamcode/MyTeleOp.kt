@@ -35,7 +35,7 @@ class MyTeleOp : LinearOpMode() {
             val direction = atan2(
                 (-gamepad1.left_stick_y - gamepad2.left_stick_y).toDouble().coerceIn(-1.0, 1.0),
                 (gamepad1.left_stick_x + gamepad2.left_stick_x).toDouble().coerceIn(-1.0, 1.0)
-            )
+            );
 
             val speed = (sqrt(
                 gamepad1.left_stick_y.toDouble().pow(2.0) + gamepad1.left_stick_x.toDouble()
@@ -43,85 +43,88 @@ class MyTeleOp : LinearOpMode() {
             ) + sqrt(
                 gamepad2.left_stick_y.toDouble().pow(2.0) + gamepad2.left_stick_x.toDouble()
                     .pow(2.0)
-            )).coerceIn(0.0, 1.0)
+            )).coerceIn(0.0, 1.0);
 
             val turnSpeed =
                 (gamepad1.right_stick_x.toDouble() + gamepad2.right_stick_x.toDouble()).coerceIn(
                     -1.0,
                     1.0
-                )
+                );
 
-            robot.setDrive(direction, speed, turnSpeed)
+            robot.setDrive(direction, speed, turnSpeed);
 
             /////////// END OF DRIVE CODE!
 
-            var biggerLT = 0.0
-            var biggerRT = 0.0
+            var biggerLT = 0.0;
+            var biggerRT = 0.0;
 
-            val lTrigger = gamepad1.left_trigger
-            val lTrigger2 = gamepad2.left_trigger
-            val rTrigger = gamepad1.right_trigger
-            val rTrigger2 = gamepad2.right_trigger
+            val lTrigger = gamepad1.left_trigger;
+            val lTrigger2 = gamepad2.left_trigger;
+            val rTrigger = gamepad1.right_trigger;
+            val rTrigger2 = gamepad2.right_trigger;
 
-            val yButton = gamepad1.y
-            val yButton2 = gamepad2.y
+            val yButton = gamepad1.y;
+            val yButton2 = gamepad2.y;
 
-            val xButton = gamepad1.x
-            val xButton2 = gamepad2.x
+            val xButton = gamepad1.x;
+            val xButton2 = gamepad2.x;
 
-            val aButton = gamepad1.a
-            val aButton2 = gamepad2.a
+            val aButton = gamepad1.a;
+            val aButton2 = gamepad2.a;
 
-            val rBumper = gamepad1.right_bumper
-            val rBumper2 = gamepad2.right_bumper
-            val lBumper = gamepad1.left_bumper
-            val lBumper2 = gamepad2.left_bumper
+            val rBumper = gamepad1.right_bumper;
+            val rBumper2 = gamepad2.right_bumper;
+            val lBumper = gamepad1.left_bumper;
+            val lBumper2 = gamepad2.left_bumper;
 
             //////////////////// SHOOTER CODE / OUTTAKE CODE
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
                 if (lTrigger.toDouble() > lTrigger2.toDouble()) {
-                    biggerLT = lTrigger.toDouble()
+                    biggerLT = lTrigger.toDouble();
                 }
                 if (lTrigger2.toDouble() > lTrigger.toDouble()) {
-                    biggerLT = lTrigger2.toDouble()
+                    biggerLT = lTrigger2.toDouble();
                 }
-                robot.shootBalls(biggerLT)
+                robot.shootBalls(biggerLT);
             }else{
-                robot.shootBalls(0.0)
+                robot.shootBalls(0.0);
             }
 
             //////////////////// INTAKE CODE
             if (!yButton || !yButton2) {
                 if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
                     if (rTrigger.toDouble() > rTrigger2.toDouble()) {
-                        biggerRT = rTrigger.toDouble()
+                        biggerRT = rTrigger.toDouble();
                     }
                     if (rTrigger2.toDouble() > rTrigger.toDouble()) {
-                        biggerRT = rTrigger2.toDouble()
+                        biggerRT = rTrigger2.toDouble();
                     }
-                    robot.intakeTrigger(biggerRT)
+                    robot.intakeTrigger(biggerRT);
                 }else{
-                    robot.intakeTrigger(0.0)
+                    robot.intakeTrigger(0.0);
                 }
             }else{
-                robot.intakeReverseTrigger()
+                robot.intakeReverseTrigger();
             }
 
             //////////////////// FLOWER INTAKE CODE
             if (xButton || xButton2) {
-                robot.flower.position += 0.1
+                robot.flower.position = 0.1;
             }
             if (aButton || aButton2) {
-                robot.flower.position -= 0.1
+                robot.flower.position = 100.0;
             }
 
 
-            //if (rBumper || rBumper2) {
-            //    robot.transfer(1.0)
-            //}
-//            if (lBumper || lBumper2) {
-//                robot.flower(1.0)
-//            }
+            if(yButton || yButton2){
+                robot.transfer.power = 1.0;
+            }
+            else if(rBumper || rBumper2){
+                robot.transfer.power=-1.0;
+            }
+            else{
+                robot.transfer.power=0.0;
+            }
 
 
         }

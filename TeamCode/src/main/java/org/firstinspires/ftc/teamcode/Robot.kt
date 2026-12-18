@@ -19,7 +19,9 @@ import kotlin.math.sign
 import kotlin.math.sin
 
 
-class Robot(
+class
+
+Robot(
     hardwareMap: HardwareMap,
     val opModeActiveFn: () -> Boolean,
     val telemetry: Telemetry
@@ -35,7 +37,7 @@ class Robot(
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter = hardwareMap.dcMotor.get("shooter")
 
-   // val transfer = hardwareMap.dcMotor.get("transfer")
+    val transfer = hardwareMap.dcMotor.get("transfer")
     val flower = hardwareMap.servo.get("flower")
 
     val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
@@ -352,9 +354,9 @@ class Robot(
         }
 
         runtime.reset()
-        //intake.power = 1.0
+//        intake.power = 1.0
         shooter.power = 1.0
-//        transfer.power = 1.0
+        transfer.power = 1.0
         while(opModeActiveFn() && runtime.seconds() < timeShooting) {
             telemetry.addLine("Shooter")
             telemetry.addData("Time Elapsed", runtime.seconds())
@@ -362,8 +364,8 @@ class Robot(
         }
 
         shooter.power = 0.0
-        //intake.power = 0.0
-//        transfer.power = 1.0
+//        intake.power = 0.0
+        transfer.power = 1.0
     }
 
 
