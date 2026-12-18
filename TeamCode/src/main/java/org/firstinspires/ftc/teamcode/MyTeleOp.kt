@@ -112,10 +112,10 @@ class MyTeleOp : LinearOpMode() {
                 robot.flower.position = 0.1;
             }
             if (aButton || aButton2) {
-                robot.flower.position = 100.0;
+                robot.flower.position = 0.4;
             }
 
-
+            //////////////////// TRANSFER CODE
             if(lBumper || lBumper2){
                 robot.transfer.power = 1.0;
             }
