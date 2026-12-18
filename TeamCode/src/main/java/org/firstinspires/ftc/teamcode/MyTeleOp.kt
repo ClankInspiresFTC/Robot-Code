@@ -72,6 +72,9 @@ class MyTeleOp : LinearOpMode() {
             val aButton = gamepad1.a;
             val aButton2 = gamepad2.a;
 
+            val bButton = gamepad1.b;
+            val bButton2 = gamepad2.b;
+
             val rBumper = gamepad1.right_bumper;
             val rBumper2 = gamepad2.right_bumper;
             val lBumper = gamepad1.left_bumper;
@@ -112,6 +115,12 @@ class MyTeleOp : LinearOpMode() {
                 robot.flower.position = 0.8;
             }
             if (aButton || aButton2) {
+                robot.flower.position = 0.4;
+            }
+            if (yButton || yButton2) {
+                robot.flower.position = 0.8;
+            }
+            if (bButton || bButton2) {
                 robot.flower.position = 0.4;
             }
 
