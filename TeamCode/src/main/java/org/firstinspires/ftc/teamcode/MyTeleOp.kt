@@ -116,7 +116,7 @@ class MyTeleOp : LinearOpMode() {
             }
 
 
-            if(yButton || yButton2){
+            if(lBumper || lBumper2){
                 robot.transfer.power = 1.0;
             }
             else if(rBumper || rBumper2){
