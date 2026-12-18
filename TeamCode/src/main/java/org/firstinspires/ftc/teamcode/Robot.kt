@@ -36,7 +36,7 @@ class Robot(
     val shooter = hardwareMap.dcMotor.get("shooter")
 
    // val transfer = hardwareMap.dcMotor.get("transfer")
-   // val flower = hardwareMap.servo.get("flower")
+    val flower = hardwareMap.servo.get("flower")
 
     val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
@@ -413,8 +413,5 @@ class Robot(
     }
     //fun transfer(Power: Double) {
     //    transfer.power = -(Power / 2)
-    //}
-    //fun flower(Power: Double) {
-     //   flower.power = -(Power / 2)
     //}
 }
