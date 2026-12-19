@@ -66,7 +66,7 @@ Robot(
 
         //intake.direction = DcMotorSimple.Direction.FORWARD
         shooter.direction = DcMotorSimple.Direction.FORWARD
-        flower.scaleRange(0, 0.45)
+        flower.scaleRange(0.0, 0.45)
 
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight, shooter)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
