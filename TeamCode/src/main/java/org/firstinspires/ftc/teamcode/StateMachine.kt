@@ -101,11 +101,7 @@ class SpinUpShooter(val time: Double): State {
 
     60CM is the size of a tile
  */
-class DriveWithOdometry(
-    val targetXPos: Double,
-    val targetYPos: Double,
-    val targetHeading: Double
-): State {
+class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double): State {
 
     var maxTime: Double? = null
     val runtime = ElapsedTime()
@@ -180,7 +176,7 @@ class DriveWithOdometry(
     }
 }
 
-class DriveWithEncoders(val direction: Robot.CardinalDirection, val targetPosition: Int, val maxTime: Double): State{
+class DriveWithEncoders(val direction: CardinalDirection, val targetPosition: Int, val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         robot.frontLeft.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
@@ -230,12 +226,16 @@ class DriveWithEncoders(val direction: Robot.CardinalDirection, val targetPositi
         robot.backLeft.power = 0.8
         robot.backRight.power = 0.8
 
-
         this.runtime.reset()
     }
+    fun setPowerMotorError(motor: DcMotor) {
+        motor.power = ((motor.targetPosition - motor.currentPosition).toDouble() / 1000).coerceIn(0.1, 1.0)
+    }
     override fun run(robot: Robot): Boolean {
-
-
+        this.setPowerMotorError(robot.frontLeft)
+        this.setPowerMotorError(robot.frontRight)
+        this.setPowerMotorError(robot.backLeft)
+        this.setPowerMotorError(robot.frontRight)
 
         robot.telemetry.addData("FL Current Position", robot.frontLeft.currentPosition)
         robot.telemetry.addData("FR Current Position", robot.frontRight.currentPosition)
@@ -243,7 +243,6 @@ class DriveWithEncoders(val direction: Robot.CardinalDirection, val targetPositi
         robot.telemetry.addData("BR Current Position", robot.backRight.currentPosition)
         robot.telemetry.addData("Time Elapsed", runtime.seconds())
         robot.telemetry.update()
-
 
         return runtime.seconds() < this.maxTime && robot.anyMotorIsBusy();
     }
@@ -260,8 +259,6 @@ class DriveWithEncoders(val direction: Robot.CardinalDirection, val targetPositi
         robot.backLeft.power = 0.0
     }
 }
-
-
 
 class TurnWithGyroscope(val targetAngleDeg: Double, val timeSeconds: Int): State{
     val runtime = ElapsedTime()

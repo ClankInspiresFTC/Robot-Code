@@ -47,11 +47,7 @@ Robot(
     init {
         pinpoint.setOffsets(0.0, 0.0, DistanceUnit.CM);
 
-        // Set pod resolution (ticks per mm) or use a built-in pod type if supported
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-
-
-//         Flip directions if pod counts go the wrong way when pushed forward/left
         pinpoint.setEncoderDirections(
             GoBildaPinpointDriver.EncoderDirection.FORWARD,
             GoBildaPinpointDriver.EncoderDirection.REVERSED
@@ -69,7 +65,10 @@ Robot(
         shooter.direction = DcMotorSimple.Direction.FORWARD
         flower.scaleRange(0.0, 0.45)
 
-        for (motor in listOf(frontLeft, frontRight, backLeft, backRight, shooter)) {
+        for (motor in listOf(
+            frontLeft, frontRight, backLeft, backRight, shooter,
+            intake, transfer
+        )) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
             motor.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         }
