@@ -178,6 +178,19 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 }
 
+class MoveFlower(val power: Double, val maxTime: Double): State{
+    val runtime = ElapsedTime()
+    override fun start(robot: Robot) {
+        robot.flower.power = power;
+    }
+    override fun run(robot: Robot): Boolean {
+        return runtime.seconds() < maxTime
+    }
+    override fun stop(robot: Robot) {
+        robot.flower.power = 0.0
+    }
+}
+
 class DriveWithEncoders(val direction: CardinalDirection, val targetPosition: Int, val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
