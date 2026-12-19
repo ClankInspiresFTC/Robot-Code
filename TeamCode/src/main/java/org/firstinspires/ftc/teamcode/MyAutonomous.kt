@@ -38,7 +38,7 @@ class MyAutonomous : LinearOpMode() {
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
         robot.turnWithGyroscope(180.0, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1000, 5)
-        robot.shootForTime(1, 2)
+        robot.shootForTime(0.68, 1, 2)
 
 
 

@@ -363,10 +363,10 @@ Robot(
         const val MIN_POWER    = 0.05   // floor so friction doesn't stall us near the target
         const val MAX_POWER    = 0.60   // cap so we don't lunge at the start
     }
-    fun shootForTime(timeSpinningUp: Int, timeShooting: Int){
+    fun shootForTime(shootPower: Double, timeSpinningUp: Int, timeShooting: Int){
 
         runtime.reset()
-        shooter.power = 1.0
+        shooter.power = shootPower
         while(opModeActiveFn() && runtime.seconds() < timeSpinningUp){
             telemetry.addLine("Shooter Spinning up")
             telemetry.addData("Time Elapsed", runtime.seconds())
@@ -375,7 +375,7 @@ Robot(
 
         runtime.reset()
         intake.power = 1.0
-        shooter.power = 1.0
+        shooter.power = shootPower
         transfer.power = 1.0
         while(opModeActiveFn() && runtime.seconds() < timeShooting) {
             telemetry.addLine("Shooter")

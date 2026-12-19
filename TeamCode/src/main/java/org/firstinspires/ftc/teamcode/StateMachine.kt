@@ -65,12 +65,12 @@ class StateMachine(
 }
 
 
-class Shoot(val time: Double): State {
+class Shoot(val shootPower: Double, val time: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
         robot.transfer.power = 1.0
-        robot.shooter.power = 1.0
+        robot.shooter.power = shootPower
     }
     override fun run(robot: Robot): Boolean {
         return (runtime.seconds() < time)

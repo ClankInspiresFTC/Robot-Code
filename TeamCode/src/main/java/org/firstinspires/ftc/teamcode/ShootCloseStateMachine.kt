@@ -40,7 +40,7 @@ class ShootCloseStateMachine : LinearOpMode() {
         StateMachine(robot, 29.0, arrayOf(
             DriveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5.0),
             SpinUpShooter(1.0),
-            Shoot(2.0),
+            Shoot(0.7, 2.0),
             DriveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5.0),
             DriveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5.0),
             DriveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5.0),

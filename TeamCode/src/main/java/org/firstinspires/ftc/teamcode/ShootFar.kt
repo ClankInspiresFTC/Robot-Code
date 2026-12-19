@@ -35,7 +35,7 @@ class ShootFar : LinearOpMode() {
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3300, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1500, 5)
         robot.turnWithGyroscope(90.0, 5)
-        robot.shootForTime(1, 2)
+        robot.shootForTime(0.7, 2, 2)
 
 
 
