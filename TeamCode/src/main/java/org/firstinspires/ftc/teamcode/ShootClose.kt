@@ -32,7 +32,8 @@ class ShootClose : LinearOpMode() {
 
 
 
-        robot.shootForTime(0.7, 2, 2)
+        robot.shootForTime(0.9, 2, 2)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 100, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)

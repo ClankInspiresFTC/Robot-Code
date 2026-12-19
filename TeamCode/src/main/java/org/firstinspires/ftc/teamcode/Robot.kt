@@ -4,11 +4,11 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection
+import com.qualcomm.robotcore.hardware.CRServo
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.IMU
-import com.qualcomm.robotcore.hardware.Servo
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
@@ -40,7 +40,7 @@ Robot(
     val shooter: DcMotor = hardwareMap.dcMotor.get("shooter")
 
     val transfer: DcMotor = hardwareMap.dcMotor.get("transfer")
-    val flower: Servo = hardwareMap.servo.get("flower")
+    val flower: CRServo = hardwareMap.get(CRServo::class.java, "flower");
 
     val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
@@ -50,7 +50,7 @@ Robot(
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpoint.setEncoderDirections(
             GoBildaPinpointDriver.EncoderDirection.FORWARD,
-            GoBildaPinpointDriver.EncoderDirection.REVERSED
+            GoBildaPinpointDriver.EncoderDirection.FORWARD
         )
 
         pinpoint.recalibrateIMU()
@@ -63,7 +63,7 @@ Robot(
 
         //intake.direction = DcMotorSimple.Direction.FORWARD
         shooter.direction = DcMotorSimple.Direction.FORWARD
-        flower.scaleRange(0.0, 0.45)
+        flower.power = 1.0;
 
         for (motor in listOf(
             frontLeft, frontRight, backLeft, backRight, shooter,

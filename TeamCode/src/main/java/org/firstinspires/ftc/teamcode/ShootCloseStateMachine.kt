@@ -28,19 +28,11 @@ class ShootCloseStateMachine : LinearOpMode() {
         /**
             One tile is 60 CM
          */
-//        StateMachine(robot, 29.0, arrayOf(
-//            DriveWithOdometry(60.0, 0.0, 0.0),
-//            SpinUpShooter(1.0),
-//            Shoot(2.0),
-//            DriveWithOdometry(60.0, 60.0, 0.0),
-//            DriveWithOdometry(4*60.0, 60.0, 0.0),
-//            DriveWithOdometry(4*60.0, 2*60.0, 0.0),
-//        )).runBlocking()
 
         StateMachine(robot, 29.0, arrayOf(
             DriveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5.0),
             SpinUpShooter(1.0),
-            Shoot(0.7, 2.0),
+            Shoot(0.9, 2.0),
             DriveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5.0),
             DriveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5.0),
             DriveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5.0),
