@@ -31,13 +31,12 @@ class ShootClose : LinearOpMode() {
 
 
 
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5)
-        //transfer intake function
+
         robot.shootForTime(1, 2)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-
+        robot.shootForTime(1, 2)
 
 
 
