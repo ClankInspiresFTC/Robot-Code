@@ -27,13 +27,14 @@ class ShootCloseOdometry : LinearOpMode() {
 
         /**
         One tile is 60 CM
+         swap x and y (x is y and y is x) quote Sammy: "Blame GoBilda"
          */
 
         StateMachine(robot, 29.0, arrayOf(
-            DriveWithOdometry(60.0, 0.0, 0.0),
             SpinUpShooter(1.0),
             Shoot(0.9, 2.0),
-            DriveWithOdometry(60.0, 60.0, 0.0),
+            DriveWithOdometry(60.0, 0.0, 0.0),
+            DriveWithOdometry(0.0, 60.0+(60.0*0.5), 0.0),
             DriveWithOdometry(4*60.0, 60.0, 0.0),
             DriveWithOdometry(4*60.0, 2*60.0, 0.0),
         )).runBlocking()

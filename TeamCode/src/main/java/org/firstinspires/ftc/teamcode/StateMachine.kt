@@ -100,6 +100,8 @@ class SpinUpShooter(val time: Double): State {
     +H is Left
 
     60CM is the size of a tile
+
+    X and Y are swapped and represent the other's intuitive values
  */
 class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double): State {
 
