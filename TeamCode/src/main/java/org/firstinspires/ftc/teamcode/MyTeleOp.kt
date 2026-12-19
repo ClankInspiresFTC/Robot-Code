@@ -114,7 +114,7 @@ class MyTeleOp : LinearOpMode() {
             if(gamepad1.dpad_down || gamepad2.dpad_down){
                 robot.flower.position = 0.0
             }else if(gamepad1.dpad_right || gamepad2.dpad_right){
-                robot.flower.position = 0.3
+                robot.flower.position = 0.08
             }else if(gamepad1.dpad_up || gamepad2.dpad_up){
                 robot.flower.position = 1.0
             }
