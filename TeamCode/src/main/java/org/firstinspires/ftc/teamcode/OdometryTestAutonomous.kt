@@ -26,21 +26,5 @@ class OdometryTestAutonomous : LinearOpMode() {
         }
 
         robot.driveAndTurnWithOdometry(100.0, 100.0, PI/2)
-
-//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5)
-//        //transfer intake function
-//
-//        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-//        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
-//        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-//        robot.turnWithGyroscope(180.0, 5)
-//        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1000, 5)
-//        robot.shootForTime(1, 2)
-
-
-
-
-
-
     }
 }
