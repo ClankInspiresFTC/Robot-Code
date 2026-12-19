@@ -8,7 +8,7 @@ import kotlin.math.PI
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "ShootCloseStateMachine", group = "Autonomous")
+@Autonomous(name = "ShootCloseOdometry", group = "Autonomous")
 class ShootCloseOdometry : LinearOpMode() {
 
     override fun runOpMode() {
