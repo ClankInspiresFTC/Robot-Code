@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.IMU
+import com.qualcomm.robotcore.hardware.Servo
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
@@ -28,22 +29,22 @@ Robot(
 ) {
     val runtime = ElapsedTime();
 
-    val frontLeft = hardwareMap.dcMotor.get("front_left_drive")
-    val frontRight = hardwareMap.dcMotor.get("front_right_drive")
-    val backLeft = hardwareMap.dcMotor.get("back_left_drive")
-    val backRight = hardwareMap.dcMotor.get("back_right_drive")
+    val frontLeft: DcMotor = hardwareMap.dcMotor.get("front_left_drive")
+    val frontRight: DcMotor = hardwareMap.dcMotor.get("front_right_drive")
+    val backLeft: DcMotor = hardwareMap.dcMotor.get("back_left_drive")
+    val backRight: DcMotor = hardwareMap.dcMotor.get("back_right_drive")
     //val intake = hardwareMap.dcMotor.get("intake")
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
-    val shooter = hardwareMap.dcMotor.get("shooter")
+    val shooter: DcMotor = hardwareMap.dcMotor.get("shooter")
 
-    val transfer = hardwareMap.dcMotor.get("transfer")
-    val flower = hardwareMap.servo.get("flower")
+    val transfer: DcMotor = hardwareMap.dcMotor.get("transfer")
+    val flower: Servo = hardwareMap.servo.get("flower")
 
     val pinpoint = hardwareMap.get(GoBildaPinpointDriver::class.java, "pinpoint");
 
     init {
-        pinpoint.setOffsets(0.0, -74.0, DistanceUnit.MM);
+        pinpoint.setOffsets(0.0, 0.0, DistanceUnit.CM);
 
         // Set pod resolution (ticks per mm) or use a built-in pod type if supported
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
@@ -65,6 +66,7 @@ Robot(
 
         //intake.direction = DcMotorSimple.Direction.FORWARD
         shooter.direction = DcMotorSimple.Direction.FORWARD
+        flower.scaleRange(0.05, 0.45)
 
         for (motor in listOf(frontLeft, frontRight, backLeft, backRight, shooter)) {
             motor.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.BRAKE
@@ -87,7 +89,7 @@ Robot(
      * @param targetX        target X in cm
      * @param targetY        target Y in cm
      */
-    fun driveAndTurnWithOdometry(targetXPos: Double, targetYPos: Double) {
+    fun driveWithOdometry(targetXPos: Double, targetYPos: Double) {
         val tolerancePos     = 5.0      // mm
         val toleranceHeading = 3.0     // degrees (~1.1°)
 
@@ -126,6 +128,19 @@ Robot(
         setMecanumPower(0.0, 0.0, 0.0)
     }
 
+    fun odometryTelemetry(){
+        while (opModeActiveFn()) {
+            pinpoint.update()
+            val pose = pinpoint.getPosition()
+            val curX = pose.getX(DistanceUnit.CM)
+            val curY = pose.getY(DistanceUnit.CM)
+            val curH = pose.getHeading(AngleUnit.RADIANS)  // or pose.heading if you use Pose2D directly
+            telemetry.addData("curX", curX)
+            telemetry.addData("curY", curY)
+            telemetry.addData("curH", curH)
+            telemetry.update()
+        }
+    }
     /**
      * Drive to a field-relative target pose
      *
@@ -147,7 +162,7 @@ Robot(
             val pose = pinpoint.getPosition()
             val curX = pose.getX(DistanceUnit.CM)
             val curY = pose.getY(DistanceUnit.CM)
-            val curH = pose.getHeading(AngleUnit.DEGREES)  // or pose.heading if you use Pose2D directly
+            val curH = pose.getHeading(AngleUnit.RADIANS)  // or pose.heading if you use Pose2D directly
 
             val errX = targetXPos - curX
             val errY = targetYPos - curY

@@ -6,8 +6,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "MyAutonomousOne", group = "Autonomous")
-class MyAutonomousOne : LinearOpMode() {
+@Autonomous(name = "ShootClose", group = "Autonomous")
+class ShootClose : LinearOpMode() {
 
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }

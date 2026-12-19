@@ -111,17 +111,12 @@ class MyTeleOp : LinearOpMode() {
             }
 
             //////////////////// FLOWER INTAKE CODE
-            if (xButton || xButton2) {
-                robot.flower.position = 0.46;
-            }
-            if (aButton || aButton2) {
-                robot.flower.position = 0.48;
-            }
-            if (yButton || yButton2) {
-                robot.flower.position = 0.50;
-            }
-            if (bButton || bButton2) {
-                robot.flower.position = 0.52;
+            if(gamepad1.dpad_down || gamepad2.dpad_down){
+                robot.flower.position = 0.0
+            }else if(gamepad1.dpad_right || gamepad2.dpad_right){
+                robot.flower.position = 0.3
+            }else if(gamepad1.dpad_up || gamepad2.dpad_up){
+                robot.flower.position = 1.0
             }
 
 

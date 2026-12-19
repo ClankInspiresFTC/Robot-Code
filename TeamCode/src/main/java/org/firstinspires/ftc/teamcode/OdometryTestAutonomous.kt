@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import kotlin.math.PI
+
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
@@ -23,7 +25,7 @@ class OdometryTestAutonomous : LinearOpMode() {
             return
         }
 
-        robot.driveAndTurnWithOdometry(100.0, 100.0, 0.0)
+        robot.driveAndTurnWithOdometry(100.0, 100.0, PI/2)
 
 //        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5)
 //        //transfer intake function
