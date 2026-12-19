@@ -35,7 +35,7 @@ class ParkOnlyFar : LinearOpMode() {
         robot.driveWithEncoders(Robot.CardinalDirection.RIGHT,300,5)
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 2000, 5)
         robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 300, 5)
-        
+
 
 
 

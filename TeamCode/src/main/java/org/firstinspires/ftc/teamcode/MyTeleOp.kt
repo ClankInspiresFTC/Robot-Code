@@ -82,13 +82,7 @@ class MyTeleOp : LinearOpMode() {
 
             //////////////////// SHOOTER CODE / OUTTAKE CODE
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
-                if (lTrigger.toDouble() > lTrigger2.toDouble()) {
-                    biggerLT = lTrigger.toDouble();
-                }
-                if (lTrigger2.toDouble() > lTrigger.toDouble()) {
-                    biggerLT = lTrigger2.toDouble();
-                }
-                robot.shootBalls(biggerLT);
+                robot.shootBalls(0.75);
             }else{
                 robot.shootBalls(0.0);
             }
