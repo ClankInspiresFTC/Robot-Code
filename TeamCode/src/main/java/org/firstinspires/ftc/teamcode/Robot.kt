@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
@@ -33,7 +34,7 @@ Robot(
     val frontRight: DcMotor = hardwareMap.dcMotor.get("front_right_drive")
     val backLeft: DcMotor = hardwareMap.dcMotor.get("back_left_drive")
     val backRight: DcMotor = hardwareMap.dcMotor.get("back_right_drive")
-    //val intake = hardwareMap.dcMotor.get("intake")
+    val intake = hardwareMap.dcMotor.get("intake")
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter: DcMotor = hardwareMap.dcMotor.get("shooter")
@@ -83,6 +84,66 @@ Robot(
         FORWARD, BACKWARD, LEFT, RIGHT
     }
 
+
+
+
+    /**
+     * Drive to a field-relative target pose
+     *
+     * @param targetX        target X in cm
+     * @param targetY        target Y in cm
+     * @param targetHeading  target heading in degrees left is positive
+     */
+    fun driveAndTurnWithOdometry(targetXPos: Double, targetYPos: Double, targetHeading: Double) {
+        val tolerancePos     = 5.0      // mm
+        val toleranceHeading = 3.0     // degrees (~1.1°)
+
+        val kPpos     = 0.03     // (motor power / cm)
+        val kPheading = 0.20       // (motor power / radians) — start ~0.5, tune up
+        val maxPower  = 1.0
+
+        while (opModeActiveFn()) {
+            pinpoint.update()
+
+            val pose = pinpoint.getPosition()
+            val curX = pose.getX(DistanceUnit.CM)
+            val curY = pose.getY(DistanceUnit.CM)
+            val curH = pose.getHeading(AngleUnit.RADIANS)  // or pose.heading if you use Pose2D directly
+
+            val errX = targetXPos - curX
+            val errY = targetYPos - curY
+            val errH = angleErrorRadians(targetHeading, curH)
+
+            val atTarget = abs(errX) < tolerancePos &&
+                    abs(errY) < tolerancePos &&
+                    abs(errH) < toleranceHeading
+            if (atTarget) break
+
+            // ---- field-relative command ----
+            val driveStrafe = (kPpos * errY).coerceIn(-maxPower, maxPower)
+            val driveForward  = (kPpos * errX).coerceIn(-maxPower, maxPower)
+            val driveTurn    = (kPheading * errH).coerceIn(-maxPower, maxPower)
+
+            // rotate the field-relative (forward, strafe) into robot frame
+            val cosH = cos(curH)
+            val sinH = sin(curH)
+            val robotForward =  driveForward * cosH + driveStrafe * sinH
+            val robotStrafe  = -driveForward * sinH + driveStrafe * cosH
+
+            setMecanumPower(robotForward, -robotStrafe, -driveTurn)
+
+            telemetry.addData("curX", curX)
+            telemetry.addData("curY", curY)
+            telemetry.addData("curH", curH)
+
+            telemetry.addData("errX", errX)
+            telemetry.addData("errY", errY)
+            telemetry.addData("errH", errH)
+            telemetry.update()
+        }
+
+        setMecanumPower(0.0, 0.0, 0.0)
+    }
     /**
      * Drive to a field-relative target pose
      *
@@ -93,7 +154,7 @@ Robot(
         val tolerancePos     = 5.0      // mm
         val toleranceHeading = 3.0     // degrees (~1.1°)
 
-        val kPpos     = 0.003     // (motor power / cm)
+        val kPpos     = 0.03     // (motor power / cm)
         val kPheading = 0.001       // (motor power / degrees) — start ~0.5, tune up
         val maxPower  = 0.5
 
@@ -127,7 +188,11 @@ Robot(
 
         setMecanumPower(0.0, 0.0, 0.0)
     }
-
+    /**
+        +forward = forward
+        +strafe = right
+        +turn = right
+     */
     fun odometryTelemetry(){
         while (opModeActiveFn()) {
             pinpoint.update()
@@ -141,73 +206,7 @@ Robot(
             telemetry.update()
         }
     }
-    /**
-     * Drive to a field-relative target pose
-     *
-     * @param targetX        target X in cm
-     * @param targetY        target Y in cm
-     * @param targetHeading  target heading in degrees left is positive
-     */
-    fun driveAndTurnWithOdometry(targetXPos: Double, targetYPos: Double, targetHeading: Double) {
-        val tolerancePos     = 5.0      // mm
-        val toleranceHeading = 3.0     // degrees (~1.1°)
-
-        val kPpos     = 0.003     // (motor power / cm)
-        val kPheading = 0.001       // (motor power / degrees) — start ~0.5, tune up
-        val maxPower  = 0.5
-
-        while (opModeActiveFn()) {
-            pinpoint.update()
-
-            val pose = pinpoint.getPosition()
-            val curX = pose.getX(DistanceUnit.CM)
-            val curY = pose.getY(DistanceUnit.CM)
-            val curH = pose.getHeading(AngleUnit.RADIANS)  // or pose.heading if you use Pose2D directly
-
-            val errX = targetXPos - curX
-            val errY = targetYPos - curY
-            var errH = targetHeading - curH
-
-            // wrap heading error to [-180, 180) so a 360 error becomes 0° instead
-            errH = ((errH + 180) % 360 + 360) % 360 - 180
-
-            val atTarget = abs(errX) < tolerancePos &&
-                    abs(errY) < tolerancePos &&
-                    abs(errH) < toleranceHeading
-            if (atTarget) break
-
-            // ---- field-relative command ----
-            val driveStrafe = (kPpos * errY).coerceIn(-maxPower, maxPower)
-            val driveForward  = (kPpos * errX).coerceIn(-maxPower, maxPower)
-            val driveTurn    = (kPheading * errH).coerceIn(-maxPower, maxPower)
-
-            // rotate the field-relative (forward, strafe) into robot frame
-            val cosH = cos(curH)
-            val sinH = sin(curH)
-            val robotForward =  driveForward * cosH + driveStrafe * sinH
-            val robotStrafe  = -driveForward * sinH + driveStrafe * cosH
-
-            setMecanumPower(robotForward, -robotStrafe, driveTurn)
-
-            telemetry.addData("curX", curX)
-            telemetry.addData("curY", curY)
-            telemetry.addData("curH", curH)
-
-            telemetry.addData("errX", errX)
-            telemetry.addData("errY", errY)
-            telemetry.addData("errH", errH)
-            telemetry.update()
-        }
-
-        setMecanumPower(0.0, 0.0, 0.0)
-    }
-
-    /*
-        +forward = forward
-        +strafe = right
-        +turn = right
-     */
-    private fun setMecanumPower(forward: Double, strafe: Double, turn: Double) {
+    public fun setMecanumPower(forward: Double, strafe: Double, turn: Double) {
         val lf = forward + strafe + turn
         val rf = forward - strafe - turn
         val lb = forward - strafe + turn
@@ -264,10 +263,10 @@ Robot(
         backLeft.mode = DcMotor.RunMode.RUN_TO_POSITION
         backRight.mode = DcMotor.RunMode.RUN_TO_POSITION
 
-        frontLeft.power = 0.5
-        frontRight.power = 0.5
-        backLeft.power = 0.5
-        backRight.power = 0.5
+        frontLeft.power = 0.8
+        frontRight.power = 0.8
+        backLeft.power = 0.8
+        backRight.power = 0.8
 
         runtime.reset()
         while(opModeActiveFn() && anyMotorIsBusy() && runtime.seconds() < timeSeconds) {
@@ -310,7 +309,7 @@ Robot(
         while (opModeActiveFn() && runtime.seconds() < timeSeconds) {
 
             val yaw   = imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES)
-            val error = angleError(targetAngleDeg, yaw)
+            val error = angleErrorDegrees(targetAngleDeg, yaw)
 
             telemetry.addData("Yaw", "%.1f°", yaw)
             telemetry.addData("Error", "%.1f°", error)
@@ -345,8 +344,15 @@ Robot(
         frontRight.power = 0.0
     }
 
+    // shortest-path error, always in -PI..PI so we never turn the long way around
+    public fun angleErrorRadians(target: Double, current: Double): Double {
+        var e = (target - current) % (2*PI)
+        if (e > PI)  e -= (2*PI)
+        if (e < -PI) e += (2*PI)
+        return e
+    }
     // shortest-path error, always in -180..180 so we never turn the long way around
-    private fun angleError(target: Double, current: Double): Double {
+    public fun angleErrorDegrees(target: Double, current: Double): Double {
         var e = (target - current) % 360.0
         if (e > 180.0)  e -= 360.0
         if (e < -180.0) e += 360.0
@@ -369,7 +375,7 @@ Robot(
         }
 
         runtime.reset()
-//        intake.power = 1.0
+        intake.power = 1.0
         shooter.power = 1.0
         transfer.power = 1.0
         while(opModeActiveFn() && runtime.seconds() < timeShooting) {
@@ -379,7 +385,7 @@ Robot(
         }
 
         shooter.power = 0.0
-//        intake.power = 0.0
+        intake.power = 0.0
         transfer.power = 1.0
     }
 
@@ -420,15 +426,12 @@ Robot(
     }
 
     fun intakeTrigger(power: Double) {
-        //intake.power = power
+        intake.power = power
     }
     fun intakeReverseTrigger() {
-        ///intake.power = -0.5
+        intake.power = -0.5
     }
     fun shootBalls(power: Double) {
         shooter.power = power
     }
-    //fun transfer(Power: Double) {
-    //    transfer.power = -(Power / 2)
-    //}
 }
