@@ -31,18 +31,16 @@ class Auto_FarSide : LinearOpMode() {
          */
 
         StateMachine(robot, 29.0, arrayOf(
-            DriveWithOdometry(-60.0*5, 0.0, 0.0),
-            DriveWithOdometry(-75.0, -25.0, 0.0),
-            // Here the bar servo will move down
-            //Turn on Intake
-            DriveWithOdometry(-30.0, 0.0, 0.0),
-            DriveWithOdometry(20.0, -30.0, 0.0),
-
+            DriveWithOdometry(-266.0, 0.0, 0.0),
+            DriveWithOdometry(-320.0, -70.0, 0.0),
             SpinUpShooter(1.0),
             Shoot(0.9, 2.0),
-            DriveWithOdometry(0.0, 60.0+(60.0*0.5), 0.0),
-            DriveWithOdometry(4*60.0, 60.0, 0.0),
-            DriveWithOdometry(4*60.0, 2*60.0, 0.0),
+            DriveWithOdometry(210.0, 5.0, PI*0.5),
+            MoveFlower(1.0, 0.5),
+            DriveWithOdometry(-210.0, 40.0, PI * 0.0),
+            DriveWithOdometry(-320.0, -70.0, 0.0),
+            DriveWithOdometry(-142.0, 52.0, 0.0),
+            DriveWithOdometry(-96.0, 52.0, 0.0),
         )).runBlocking()
 
 
