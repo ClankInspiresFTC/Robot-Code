@@ -197,6 +197,7 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
 class IntakeTransferNoTurnOff(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
+        runtime.reset()
         robot.intake.power = 0.6
         robot.transfer.power = 0.6
     }
@@ -209,6 +210,7 @@ class IntakeTransferNoTurnOff(val maxTime: Double): State{
 class IntakeTransfer(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
+        runtime.reset()
         robot.intake.power = 0.6
         robot.transfer.power = 0.6
     }
