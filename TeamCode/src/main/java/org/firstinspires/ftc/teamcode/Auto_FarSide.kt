@@ -31,15 +31,27 @@ class Auto_FarSide : LinearOpMode() {
          */
 
         StateMachine(robot, 29.0, arrayOf(
+            //Reverse
             DriveWithOdometry(-266.0, 0.0, 0.0),
+            //Move infornt of hive
             DriveWithOdometry(-320.0, -70.0, 0.0),
-            SpinUpShooter(1.0),
+            SpinUpShooter(0.9,1.0),
             Shoot(0.9, 2.0),
+            //Move&turn infront of flower
             DriveWithOdometry(210.0, 5.0, PI*0.5),
-            MoveFlower(1.0, 0.5),
-            DriveWithOdometry(-210.0, 40.0, PI * 0.0),
+            MoveFlower(-1.0, 0.5),
+            //push into flower
+            DriveWithOdometry(-210.0, 40.0, PI * 0.5),
+            IntakeTransfer(1.0),
+            //reverse back to infront of hive
             DriveWithOdometry(-320.0, -70.0, 0.0),
+            MoveFlower(1.0, 0.5),
+            SpinUpShooter(0.9, 1.0),
+            Shoot(0.9, 2.0),
+
+            //get out of way of hive
             DriveWithOdometry(-142.0, 52.0, 0.0),
+            //park
             DriveWithOdometry(-96.0, 52.0, 0.0),
         )).runBlocking()
 

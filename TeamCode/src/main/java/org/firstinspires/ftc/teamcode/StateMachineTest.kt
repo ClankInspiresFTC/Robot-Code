@@ -27,7 +27,7 @@ class StateMachineTest : LinearOpMode() {
 
         StateMachine(robot, 29.0, arrayOf(
             DriveWithOdometry(100.0, 100.0, PI/2),
-            SpinUpShooter(1.0),
+            SpinUpShooter(0.9, 1.0),
             Shoot(0.7, 1.0),
             DriveWithOdometry(0.0, 0.0, 0.0),
             TurnWithGyroscope(90.0, 5)

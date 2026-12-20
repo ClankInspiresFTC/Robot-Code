@@ -31,7 +31,8 @@ class ShootCloseOdometry : LinearOpMode() {
          */
 
         StateMachine(robot, 29.0, arrayOf(
-            SpinUpShooter(1.0),
+            //approach hive
+            SpinUpShooter(0.9, 1.0),
             Shoot(0.9, 2.0),
             DriveWithOdometry(60.0, 0.0, 0.0),
             DriveWithOdometry(0.0, 60.0+(60.0*0.5), 0.0),
