@@ -244,6 +244,15 @@ class MoveFlower(val power: Double, val maxTime: Double): State{
         robot.flower.power = 0.0
     }
 }
+class Wait(val maxTime: Double): State{
+    val runtime = ElapsedTime()
+    override fun start(robot: Robot) {
+        runtime.reset()
+    }
+    override fun run(robot: Robot): Boolean {
+        return runtime.seconds() < maxTime
+    }
+}
 
 class DriveWithEncoders(val direction: CardinalDirection, val targetPosition: Int, val maxTime: Double): State{
     val runtime = ElapsedTime()
