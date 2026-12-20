@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "ShootFar", group = "Autonomous")
+@Autonomous(name = "ParkOnlyClose", group = "Autonomous")
 class ParkOnlyClose : LinearOpMode() {
 
     override fun runOpMode() {

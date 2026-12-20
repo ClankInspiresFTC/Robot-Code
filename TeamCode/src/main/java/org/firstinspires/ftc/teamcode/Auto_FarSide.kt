@@ -35,10 +35,10 @@ class Auto_FarSide : LinearOpMode() {
             DriveWithOdometry(-266.0, 0.0, 0.0),
             //Move infornt of hive
             DriveWithOdometry(-320.0, -70.0, 0.0),
-            SpinUpShooter(0.9,1.0),
-            Shoot(0.9, 2.0),
+            SpinUpShooter(0.6,1.0),
+            Shoot(0.6, 2.0),
             //Move&turn infront of flower
-            DriveWithOdometry(210.0, 5.0, PI*0.5),
+            DriveWithOdometry(-210.0, 5.0, PI*0.5),
             MoveFlower(-1.0, 0.5),
             //push into flower
             DriveWithOdometry(-210.0, 40.0, PI * 0.5),

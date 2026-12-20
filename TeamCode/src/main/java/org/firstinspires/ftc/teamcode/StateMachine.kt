@@ -196,8 +196,8 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
 class IntakeTransfer(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
-        robot.intake.power = 1.0
-        robot.transfer.power = 1.0
+        robot.intake.power = 0.6
+        robot.transfer.power = 0.6
     }
     override fun run(robot: Robot): Boolean {
         return runtime.seconds() < maxTime
