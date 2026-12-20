@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.Robot.Companion.KP
 import org.firstinspires.ftc.teamcode.Robot.Companion.MAX_POWER
 import org.firstinspires.ftc.teamcode.Robot.Companion.MIN_POWER
 import org.firstinspires.ftc.teamcode.Robot.Companion.TOLERANCE_DEG
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sign
@@ -127,7 +128,7 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 
     val tolerancePos     = 5.0      // cm
-    val toleranceHeading = 3.0     // degrees (~1.1°)
+    val toleranceHeading = PI / 8     // degrees (~1.1°)
 
     val kPpos     = 0.03     // (motor power / cm)
     val kPheading = 0.20       // (motor power / radians) — start ~0.5, tune up
@@ -193,6 +194,18 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 }
 
+class IntakeTransferNoTurnOff(val maxTime: Double): State{
+    val runtime = ElapsedTime()
+    override fun start(robot: Robot) {
+        robot.intake.power = 0.6
+        robot.transfer.power = 0.6
+    }
+    override fun run(robot: Robot): Boolean {
+        return runtime.seconds() < maxTime
+    }
+    override fun stop(robot: Robot) {
+    }
+}
 class IntakeTransfer(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
@@ -219,6 +232,7 @@ class IntakeTransfer(val maxTime: Double): State{
 class MoveFlower(val power: Double, val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
+        runtime.reset()
         robot.flower.power = power;
     }
     override fun run(robot: Robot): Boolean {
