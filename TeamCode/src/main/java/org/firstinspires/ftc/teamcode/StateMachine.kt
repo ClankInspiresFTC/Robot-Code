@@ -15,7 +15,18 @@ import kotlin.math.sign
 import kotlin.math.sin
 
 
+/**
+ * Shoot
+ * SpinUpShooter
+ * IntakeTransfer
+ * MoveFlower
+ */
+
+
 interface State {
+    /**
+     * runs once when the state starts
+     */
     fun start(robot: Robot) {}
 
     /**
@@ -23,6 +34,10 @@ interface State {
      * return FALSE if you are done
      */
     fun run(robot: Robot): Boolean
+
+    /**
+     * runs once when the state ends. Meaning immedietly after run returns false
+     */
     fun stop(robot: Robot) {}
 
 }
@@ -81,11 +96,11 @@ class Shoot(val shootPower: Double, val time: Double): State {
         robot.shooter.power = 0.0
     }
 }
-class SpinUpShooter(val time: Double): State {
+class SpinUpShooter(val power: Double, val time: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
-        robot.shooter.power = 1.0
+        robot.shooter.power = power
     }
     override fun run(robot: Robot): Boolean {
         return (runtime.seconds() < time)
@@ -192,6 +207,15 @@ class IntakeTransfer(val maxTime: Double): State{
         robot.transfer.power = 0.0
     }
 }
+
+/**
+ * - Moves the servo for the flower. It moves for maxTime at power then stops.
+ * @param maxTime how long this state lasts for
+ * @param power [-1.0, 1.0] speed & direction the flower servo moves. We believe negative is up but are not sure
+ *
+ *
+ *
+ */
 class MoveFlower(val power: Double, val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
