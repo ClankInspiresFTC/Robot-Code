@@ -24,6 +24,10 @@ import kotlin.math.sin
  */
 
 
+
+const val INTAKE_POWER: Double = 0.6
+const val TRANSFER_POWER: Double = 0.6
+
 interface State {
     /**
      * runs once when the state starts
@@ -80,12 +84,23 @@ class StateMachine(
     }
 }
 
+class SetMotorPower(val motor: DcMotor, val power: Double): State {
+    override fun start(robot: Robot) {
+        motor.power = power
+    }
+    override fun run(robot: Robot): Boolean {
+        return false
+    }
+}
+
+//class Combine(val Array<out State> )
 
 class Shoot(val shootPower: Double, val time: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
-        robot.transfer.power = 1.0
+        robot.transfer.power = TRANSFER_POWER
+        robot.intake.power = INTAKE_POWER
         robot.shooter.power = shootPower
     }
     override fun run(robot: Robot): Boolean {
@@ -128,10 +143,10 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 
     val tolerancePos     = 5.0      // cm
-    val toleranceHeading = PI / 8     // degrees (~1.1°)
+    val toleranceHeading = PI / 7.5     // degrees (~1.1°)
 
     val kPpos     = 0.03     // (motor power / cm)
-    val kPheading = 0.20       // (motor power / radians) — start ~0.5, tune up
+    val kPheading = 0.22       // (motor power / radians) — start ~0.5, tune up
     val maxPower  = 1.0
 
     override fun start(robot: Robot) {
@@ -194,25 +209,25 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 }
 
-class IntakeTransferNoTurnOff(val maxTime: Double): State{
+class Intake(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
-        robot.intake.power = 0.6
-        robot.transfer.power = 0.6
+        robot.intake.power = INTAKE_POWER
     }
     override fun run(robot: Robot): Boolean {
         return runtime.seconds() < maxTime
     }
     override fun stop(robot: Robot) {
+        robot.intake.power = 0.0
     }
 }
 class IntakeTransfer(val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
-        robot.intake.power = 0.6
-        robot.transfer.power = 0.6
+        robot.intake.power = INTAKE_POWER
+        robot.transfer.power = TRANSFER_POWER
     }
     override fun run(robot: Robot): Boolean {
         return runtime.seconds() < maxTime
