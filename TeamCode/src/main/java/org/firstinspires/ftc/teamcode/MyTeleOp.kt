@@ -88,7 +88,14 @@ class MyTeleOp : LinearOpMode() {
             }
 
             //////////////////// INTAKE CODE
-            if (!yButton || !yButton2) {
+
+            // V = y && x
+            // V = !(!y || !x)
+
+            if (yButton || yButton2){
+                robot.intakeReverseTrigger();
+            }else {
+
                 if (rTrigger.toDouble()>0 || rTrigger2.toDouble() > 0) {
                     if (rTrigger.toDouble() > rTrigger2.toDouble()) {
                         biggerRT = rTrigger.toDouble();
@@ -100,8 +107,6 @@ class MyTeleOp : LinearOpMode() {
                 }else{
                     robot.intakeTrigger(0.0);
                 }
-            }else{
-                robot.intakeReverseTrigger();
             }
 
             //////////////////// FLOWER INTAKE CODE
