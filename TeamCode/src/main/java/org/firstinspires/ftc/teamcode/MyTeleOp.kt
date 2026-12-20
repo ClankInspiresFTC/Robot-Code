@@ -107,10 +107,11 @@ class MyTeleOp : LinearOpMode() {
             //////////////////// FLOWER INTAKE CODE
             if(gamepad1.dpad_down || gamepad2.dpad_down){
                 robot.flower.power = 1.0
-            }else if(gamepad1.dpad_right || gamepad2.dpad_right){
-                robot.flower.power = 0.0
-            }else if(gamepad1.dpad_up || gamepad2.dpad_up){
+            }
+            else if(gamepad1.dpad_up || gamepad2.dpad_up){
                 robot.flower.power = -1.0
+            }else{
+                robot.flower.power = 0.0
             }
 
 

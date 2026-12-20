@@ -25,6 +25,6 @@ class OdometryTestAutonomous : LinearOpMode() {
             return
         }
 
-        robot.driveAndTurnWithOdometry(100.0, 100.0, PI/2)
+        robot.odometryTelemetry()
     }
 }
