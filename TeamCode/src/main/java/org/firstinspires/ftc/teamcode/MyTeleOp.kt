@@ -120,10 +120,10 @@ class MyTeleOp : LinearOpMode() {
 
             //////////////////// TRANSFER CODE
             if(lBumper || lBumper2){
-                robot.transfer.power = 1.0;
+                robot.transfer.power = 0.6;
             }
             else if(rBumper || rBumper2){
-                robot.transfer.power=-1.0;
+                robot.transfer.power=-0.6;
             }
             else{
                 robot.transfer.power=0.0;
