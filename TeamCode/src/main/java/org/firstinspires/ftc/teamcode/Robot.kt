@@ -431,6 +431,6 @@ Robot(
         intake.power = -0.5
     }
     fun shootBalls() {
-        shooter.velocity = 50.0
+        shooter.velocity = 5000.0
     }
 }
