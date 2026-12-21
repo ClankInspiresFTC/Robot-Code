@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.teamcode.Robot
 import kotlin.math.atan2
 import kotlin.math.pow
@@ -51,7 +52,7 @@ class MyTeleOp : LinearOpMode() {
                     1.0
                 );
 
-            robot.setDrive(direction, speed, turnSpeed);
+            robot.setDrive(direction - robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.RADIANS), speed, turnSpeed);
 
             /////////// END OF DRIVE CODE!
 
@@ -82,7 +83,7 @@ class MyTeleOp : LinearOpMode() {
 
             //////////////////// SHOOTER CODE / OUTTAKE CODE
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
-                robot.shootBalls(100.0);
+                robot.shootBalls(10.0);
             }else{
                 robot.stopShooter()
             }
