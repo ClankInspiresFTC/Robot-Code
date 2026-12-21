@@ -1,13 +1,15 @@
-package org.firstinspires.ftc.teamcode
+package org.firstinspires.ftc.teamcode.opmodes.autonomous
 
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import org.firstinspires.ftc.teamcode.Robot
+
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "MyAutonomous", group = "Autonomous")
-class MyAutonomous : LinearOpMode() {
+@Autonomous(name = "BackupParkAutonomous", group = "Autonomous")
+class BackupParkAutonomous : LinearOpMode() {
 
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
@@ -30,17 +32,11 @@ class MyAutonomous : LinearOpMode() {
         //robot.shootForTime(1, 2)
 
 
+
+        //goes from next to a pollen thing a bit forward then to the left as a backup option for automonomous
+
         robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 750, 5)
-        //transfer intake function
-
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-        robot.turnWithGyroscope(180.0, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.BACKWARD, 1000, 5)
-        robot.shootForTime(0.68, 1, 2)
-
-
+        robot.driveWithEncoders(Robot.CardinalDirection.RIGHT, 1000, 5)
 
 
 

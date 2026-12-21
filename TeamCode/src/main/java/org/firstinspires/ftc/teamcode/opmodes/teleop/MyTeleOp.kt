@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode
+package org.firstinspires.ftc.teamcode.opmodes.teleop
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp
-import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.firstinspires.ftc.teamcode.Robot
 import kotlin.math.atan2
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -128,25 +128,13 @@ class MyTeleOp : LinearOpMode() {
                 robot.transfer.power = 0.6;
             }
             else if(rBumper || rBumper2){
-                robot.transfer.power=-0.6;
+                robot.transfer.power = -0.6;
             }
             else{
-                robot.transfer.power=0.0;
+                robot.transfer.power = 0.0;
             }
-
-
         }
 
         robot.setDrive(0.0, 0.0, 0.0)
-    }
-
-    fun max(a: Double, b: Double): Double {
-        var max = Double.MIN_VALUE
-        if (a > b) {
-            max = a
-        }else if (b >= a) {
-            max = b
-        }
-        return max
     }
 }
