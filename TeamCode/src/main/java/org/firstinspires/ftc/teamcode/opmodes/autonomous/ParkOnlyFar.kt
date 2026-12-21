@@ -1,13 +1,15 @@
-package org.firstinspires.ftc.teamcode
+package org.firstinspires.ftc.teamcode.opmodes.autonomous
 
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import org.firstinspires.ftc.teamcode.Robot
+
 //import com.arcrobotics.ftclib.geometry.Pose2d
 //import com.arcrobotics.ftclib.geometry.Pose2d
 
-@Autonomous(name = "ShootClose", group = "Autonomous")
-class ShootCloseOriginal : LinearOpMode() {
+@Autonomous(name = "ParkOnlyFar", group = "Autonomous")
+class ParkOnlyFar : LinearOpMode() {
 
     override fun runOpMode() {
         val opModeIsActiveFn = { opModeIsActive() }
@@ -32,11 +34,10 @@ class ShootCloseOriginal : LinearOpMode() {
 
 
 
-        robot.shootForTime(0.9, 2, 2)
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 100, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 3000, 5)
-        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 1000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.RIGHT,300,5)
+        robot.driveWithEncoders(Robot.CardinalDirection.FORWARD, 2000, 5)
+        robot.driveWithEncoders(Robot.CardinalDirection.LEFT, 300, 5)
+
 
 
 

@@ -1,140 +1,51 @@
-package org.firstinspires.ftc.teamcode
+package org.firstinspires.ftc.teamcode.statemachine.states
 
 import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.Robot.CardinalDirection
-import org.firstinspires.ftc.teamcode.Robot.Companion.KP
-import org.firstinspires.ftc.teamcode.Robot.Companion.MAX_POWER
-import org.firstinspires.ftc.teamcode.Robot.Companion.MIN_POWER
-import org.firstinspires.ftc.teamcode.Robot.Companion.TOLERANCE_DEG
+import org.firstinspires.ftc.teamcode.statemachine.State
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
-import kotlin.math.sign
 import kotlin.math.sin
 
 
-/**
- * Shoot
- * SpinUpShooter
- * IntakeTransfer
- * MoveFlower
- */
 
-
-
-const val INTAKE_POWER: Double = 0.6
-const val TRANSFER_POWER: Double = 0.6
-
-interface State {
-    /**
-     * runs once when the state starts
-     */
-    fun start(robot: Robot) {}
-
-    /**
-     * return TRUE if you want to run again
-     * return FALSE if you are done
-     */
-    fun run(robot: Robot): Boolean
-
-    /**
-     * runs once when the state ends. Meaning immedietly after run returns false
-     */
-    fun stop(robot: Robot) {}
-
-}
-
-class StateMachine(
-    val robot: Robot,
-    val maxTime: Double,
-    val states: Array<out State>
-) {
-    var index = -1
-
-    fun runBlocking() {
-        val runtime = ElapsedTime()
-        runtime.reset()
-        while(robot.opModeActiveFn() && this.run() && runtime.seconds() < maxTime) {}
-    }
-    fun run(): Boolean {
-        robot.pinpoint.update()
-
-        if(index < 0){
-            index += 1;
-            this.states[index].start(this.robot)
-        }
-
-        val shouldRepeatState = this.states[index].run(this.robot)
-
-        if (!shouldRepeatState) {
-
-            this.states[index].stop(this.robot)
-
-            this.index++
-            if (index < states.count()) {
-                this.states[index].start(this.robot)
-            }else{
-                return false
-            }
-        }
-        return true
-    }
-}
-
-class SetMotorPower(val motor: DcMotor, val power: Double): State {
-    override fun start(robot: Robot) {
-        motor.power = power
-    }
-    override fun run(robot: Robot): Boolean {
-        return false
-    }
-}
-
-//class Combine(val Array<out State> )
-
-class Shoot(val shootPower: Double, val time: Double): State {
+class DriveWithNoOdometry(val power: Double, val maxTime: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
-        robot.transfer.power = TRANSFER_POWER
-        robot.intake.power = INTAKE_POWER
-        robot.shooter.power = shootPower
+        robot.frontLeft.power = power
+        robot.frontRight.power = power
+        robot.backLeft.power = power
+        robot.backRight.power = power
     }
     override fun run(robot: Robot): Boolean {
-        return (runtime.seconds() < time)
+        return runtime.seconds() < maxTime
     }
-
     override fun stop(robot: Robot) {
-        robot.transfer.power = 0.0
-        robot.shooter.power = 0.0
+        robot.frontLeft.power = 0.0
+        robot.frontRight.power = 0.0
+        robot.backLeft.power = 0.0
+        robot.backRight.power = 0.0
     }
 }
-class SpinUpShooter(val power: Double, val time: Double): State {
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        runtime.reset()
-        robot.shooter.power = power
-    }
-    override fun run(robot: Robot): Boolean {
-        return (runtime.seconds() < time)
-    }
-}
-
 /**
-    +X is Forward
++X is Forward
 
-    +Y is Left
++Y is Left
 
-    +H is Left
++H is Left
 
-    60CM is the size of a tile
+60CM is the size of a tile
 
-    X and Y are swapped and represent the other's intuitive values
+X and Y are swapped and represent the other's intuitive values
  */
-class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double): State {
+class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double):
+    State {
 
     var maxTime: Double? = null
     val runtime = ElapsedTime()
@@ -208,67 +119,6 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
         robot.frontLeft.power = 0.0
     }
 }
-
-class Intake(val maxTime: Double): State{
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        runtime.reset()
-        robot.intake.power = INTAKE_POWER
-    }
-    override fun run(robot: Robot): Boolean {
-        return runtime.seconds() < maxTime
-    }
-    override fun stop(robot: Robot) {
-        robot.intake.power = 0.0
-    }
-}
-class IntakeTransfer(val maxTime: Double): State{
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        runtime.reset()
-        robot.intake.power = INTAKE_POWER
-        robot.transfer.power = TRANSFER_POWER
-    }
-    override fun run(robot: Robot): Boolean {
-        return runtime.seconds() < maxTime
-    }
-    override fun stop(robot: Robot) {
-        robot.intake.power = 0.0
-        robot.transfer.power = 0.0
-    }
-}
-
-/**
- * - Moves the servo for the flower. It moves for maxTime at power then stops.
- * @param maxTime how long this state lasts for
- * @param power [-1.0, 1.0] speed & direction the flower servo moves. We believe negative is up but are not sure
- *
- *
- *
- */
-class MoveFlower(val power: Double, val maxTime: Double): State{
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        runtime.reset()
-        robot.flower.power = power;
-    }
-    override fun run(robot: Robot): Boolean {
-        return runtime.seconds() < maxTime
-    }
-    override fun stop(robot: Robot) {
-        robot.flower.power = 0.0
-    }
-}
-class Wait(val maxTime: Double): State{
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        runtime.reset()
-    }
-    override fun run(robot: Robot): Boolean {
-        return runtime.seconds() < maxTime
-    }
-}
-
 class DriveWithEncoders(val direction: CardinalDirection, val targetPosition: Int, val maxTime: Double): State{
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
@@ -338,65 +188,6 @@ class DriveWithEncoders(val direction: CardinalDirection, val targetPosition: In
         robot.telemetry.update()
 
         return runtime.seconds() < this.maxTime && robot.anyMotorIsBusy();
-    }
-
-    override fun stop(robot: Robot) {
-        robot.backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.backLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.frontLeft.mode  = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-
-        robot.frontLeft.power = 0.0
-        robot.frontRight.power = 0.0
-        robot.backRight.power = 0.0
-        robot.backLeft.power = 0.0
-    }
-}
-
-class TurnWithGyroscope(val targetAngleDeg: Double, val timeSeconds: Int): State{
-    val runtime = ElapsedTime()
-    override fun start(robot: Robot) {
-        robot.backRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.backLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.frontRight.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-        robot.frontLeft.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
-
-        runtime.reset()
-    }
-    override fun run(robot: Robot): Boolean {
-        val yaw   = robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.DEGREES)
-        val error = robot.angleErrorDegrees(targetAngleDeg, yaw)
-
-        robot.telemetry.addData("Yaw", "%.1f°", yaw)
-        robot.telemetry.addData("Error", "%.1f°", error)
-        robot.telemetry.addData("Time Elapsed", runtime.seconds())
-        robot.telemetry.update()
-
-        if (abs(error) <= TOLERANCE_DEG) {
-            // done!
-            return false
-        }
-
-        // P-control: power scales with error, so it slows down as it approaches
-        var power = KP * error
-
-        // clamp to max, but keep a floor so we don't creep forever / stall
-        power = power.coerceIn(-MAX_POWER, MAX_POWER)
-        if (abs(power) < MIN_POWER) power = MIN_POWER * sign(error)
-
-        robot.telemetry.addData("Turn Power", power)
-
-        robot.telemetry.addData("backLeft.power", robot.backLeft.power)
-        robot.telemetry.addData("frontLeft.power", robot.frontLeft.power)
-        robot.telemetry.addData("backRight.power", robot.backRight.power)
-        robot.telemetry.addData("frontRight.power", robot.frontRight.power)
-
-        robot.backLeft.power = -power
-        robot.frontLeft.power = -power
-        robot.backRight.power = power
-        robot.frontRight.power = power
-
-        return runtime.seconds() < timeSeconds
     }
 
     override fun stop(robot: Robot) {
