@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import org.firstinspires.ftc.teamcode.statemachine.states.DriveWithOdometry
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.statemachine.states.Shoot
-import org.firstinspires.ftc.teamcode.statemachine.states.SpinUpShooter
+import org.firstinspires.ftc.teamcode.statemachine.states.ShooterNoTurnOff
 import org.firstinspires.ftc.teamcode.statemachine.StateMachine
 
 //import com.arcrobotics.ftclib.geometry.Pose2d
@@ -37,7 +37,7 @@ class ShootCloseOdometry : LinearOpMode() {
         StateMachine(
             robot, 29.0, arrayOf(
                 //approach hive
-                SpinUpShooter(0.9, 1.0),
+                ShooterNoTurnOff(0.9, 1.0),
                 Shoot(0.9, 2.0),
                 DriveWithOdometry(60.0, 0.0, 0.0),
                 DriveWithOdometry(0.0, 60.0 + (60.0 * 0.5), 0.0),

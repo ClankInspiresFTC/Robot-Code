@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.statemachine.states.Intake
 import org.firstinspires.ftc.teamcode.statemachine.states.MoveFlower
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.statemachine.states.Shoot
-import org.firstinspires.ftc.teamcode.statemachine.states.SpinUpShooter
+import org.firstinspires.ftc.teamcode.statemachine.states.ShooterNoTurnOff
 import org.firstinspires.ftc.teamcode.statemachine.StateMachine
 import kotlin.math.PI
 
@@ -41,7 +41,7 @@ class NearSide : LinearOpMode() {
             robot, 29.0, arrayOf(
                 //Reverses
                 //shoot
-                SpinUpShooter(0.70, 0.9),
+                ShooterNoTurnOff(0.70, 0.9),
                 Shoot(0.73, 1.5),
                 //move down flower servo
                 DriveWithOdometry(103.0, 90.0, PI * 0.6),
@@ -55,7 +55,7 @@ class NearSide : LinearOpMode() {
                 MoveFlower(-1.0, 2.0),
 
                 //shoot
-                SpinUpShooter(0.70, 0.9),
+                ShooterNoTurnOff(0.70, 0.9),
                 Shoot(0.73, 1.5),
                 //park
                 DriveWithOdometry(100.0, 90.0, 0.0),

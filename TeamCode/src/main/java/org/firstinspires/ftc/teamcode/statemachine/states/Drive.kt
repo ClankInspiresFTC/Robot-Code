@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor
 import com.qualcomm.robotcore.util.ElapsedTime
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit
+import org.firstinspires.ftc.teamcode.OdometryPosition
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.Robot.CardinalDirection
 import org.firstinspires.ftc.teamcode.statemachine.State
@@ -44,8 +45,9 @@ class DriveWithNoOdometry(val power: Double, val maxTime: Double): State {
 
 X and Y are swapped and represent the other's intuitive values
  */
-class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double):
-    State {
+class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targetHeading: Double): State {
+
+    constructor(odometryPosition: OdometryPosition) : this(odometryPosition.x, odometryPosition.y, odometryPosition.h)
 
     var maxTime: Double? = null
     val runtime = ElapsedTime()
@@ -54,10 +56,10 @@ class DriveWithOdometry(val targetXPos: Double, val targetYPos: Double, val targ
     }
 
     val tolerancePos     = 5.0      // cm
-    val toleranceHeading = PI / 7.5     // degrees (~1.1°)
+    val toleranceHeading = PI / 10     // degrees (~1.1°)
 
     val kPpos     = 0.03     // (motor power / cm)
-    val kPheading = 0.22       // (motor power / radians) — start ~0.5, tune up
+    val kPheading = 0.26         // (motor power / radians) — start ~0.5, tune up
     val maxPower  = 1.0
 
     override fun start(robot: Robot) {

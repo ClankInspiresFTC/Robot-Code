@@ -35,7 +35,7 @@ Robot(
     val frontRight: DcMotor = hardwareMap.dcMotor.get("front_right_drive")
     val backLeft: DcMotor = hardwareMap.dcMotor.get("back_left_drive")
     val backRight: DcMotor = hardwareMap.dcMotor.get("back_right_drive")
-    val intake = hardwareMap.dcMotor.get("intake")
+    val intake: DcMotor = hardwareMap.dcMotor.get("intake")
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
     val shooter: DcMotorEx = hardwareMap.get(DcMotorEx::class.java, "shooter")
@@ -434,30 +434,30 @@ Robot(
 
     var oldPosition = 0;
     var oldTime = 0.0;
+    var currentPower = 0.0
+    //2500 Max ish
     fun shootBalls(wantSpeed : Double) {
-        val kSpeed = 0.01;
-        if (wantSpeed<=0.0){
-            shooter.power = 0.0
-            return
-        }
+        val kSpeed = 0.0005;
 
         val pos = shooter.currentPosition
         val seconds = runtime.seconds()
+        val dt = (seconds - oldTime)
 
-        val speed = (pos - oldPosition).toDouble() / (seconds - oldTime)
+        val currentSpeed = (pos - oldPosition).toDouble() / dt
 
         oldPosition = pos
         oldTime = seconds
 
-        val wantAcceleration = (wantSpeed - speed) / (seconds - oldTime)
+        val speedChange = (wantSpeed - currentSpeed)
+        currentPower += speedChange * kSpeed * dt;
 
-        if(wantAcceleration<=0.0){
-            return
+        telemetry.addData("speed", currentSpeed)
+        telemetry.addData("wantSpeed", wantSpeed)
+
+        if(currentPower <= 0.0 || wantSpeed == 0.0){
+            currentPower = 0.0
         }
-        shooter.power = wantAcceleration * kSpeed
 
-    }
-    fun stopShooter(){
-        shooter.power = 0.0
+        shooter.power = currentPower
     }
 }

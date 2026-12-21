@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.statemachine.states.Intake
 import org.firstinspires.ftc.teamcode.statemachine.states.MoveFlower
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.statemachine.states.Shoot
-import org.firstinspires.ftc.teamcode.statemachine.states.SpinUpShooter
+import org.firstinspires.ftc.teamcode.statemachine.states.ShooterNoTurnOff
 import org.firstinspires.ftc.teamcode.statemachine.StateMachine
 import org.firstinspires.ftc.teamcode.statemachine.states.Wait
 import kotlin.math.PI
@@ -35,7 +35,7 @@ class WaitForTipFar : LinearOpMode() {
                 Wait(15.0),
                 //Move infornt of hive
                 //shoot
-                SpinUpShooter(0.8, 1.0),
+                ShooterNoTurnOff(0.8, 1.0),
                 Shoot(0.8, 2.0),
                 //move down flower servo
                 MoveFlower(1.0, 2.0),
@@ -48,7 +48,7 @@ class WaitForTipFar : LinearOpMode() {
                 DriveWithOdometry(30.0, 40.0, 0.0),
                 //shoot
                 MoveFlower(-1.0, 2.0),
-                SpinUpShooter(0.8, 1.0),
+                ShooterNoTurnOff(0.8, 1.0),
                 Shoot(0.8, 2.0),
                 //park
                 DriveWithOdometry(30.0, -40.0, 0.0),

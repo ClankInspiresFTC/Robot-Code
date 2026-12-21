@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.statemachine.states.Intake
 import org.firstinspires.ftc.teamcode.statemachine.states.MoveFlower
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.statemachine.states.Shoot
-import org.firstinspires.ftc.teamcode.statemachine.states.SpinUpShooter
+import org.firstinspires.ftc.teamcode.statemachine.states.ShooterNoTurnOff
 import org.firstinspires.ftc.teamcode.statemachine.StateMachine
 import kotlin.math.PI
 
@@ -43,7 +43,7 @@ class FarSide : LinearOpMode() {
                 DriveWithOdometry(-266.0, 0.0, 0.0),
                 //Move infornt of hive
                 DriveWithOdometry(-300.0, -70.0, 0.0),
-                SpinUpShooter(0.77, 0.9),
+                ShooterNoTurnOff(0.77, 0.9),
                 Shoot(0.8, 1.5),
                 //Move&turn infront of flower
                 DriveWithOdometry(-210.0, 10.0, 0.0),
@@ -57,7 +57,7 @@ class FarSide : LinearOpMode() {
                 DriveWithOdometry(-300.0, -70.0, 0.0),
                 MoveFlower(-1.0, 1.0),
 
-                SpinUpShooter(0.77, 0.9),
+                ShooterNoTurnOff(0.77, 0.9),
                 Shoot(0.8, 1.5),
 
                 //get out of way of hive

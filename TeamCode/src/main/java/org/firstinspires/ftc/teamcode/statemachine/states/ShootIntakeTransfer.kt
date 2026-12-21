@@ -24,8 +24,7 @@ class Shoot(val shootPower: Double, val time: Double):
         robot.shooter.power = 0.0
     }
 }
-class SpinUpShooter(val power: Double, val time: Double):
-    org.firstinspires.ftc.teamcode.statemachine.State {
+class ShooterNoTurnOff(val power: Double, val time: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
@@ -37,7 +36,7 @@ class SpinUpShooter(val power: Double, val time: Double):
 }
 
 
-class Intake(val maxTime: Double): org.firstinspires.ftc.teamcode.statemachine.State {
+class Intake(val maxTime: Double): State {
     val runtime = ElapsedTime()
     override fun start(robot: Robot) {
         runtime.reset()
@@ -49,6 +48,17 @@ class Intake(val maxTime: Double): org.firstinspires.ftc.teamcode.statemachine.S
     override fun stop(robot: Robot) {
         robot.intake.power = 0.0
     }
+}
+class IntakeNoTurnOff(val maxTime: Double): State {
+    val runtime = ElapsedTime()
+    override fun start(robot: Robot) {
+        runtime.reset()
+        robot.intake.power = INTAKE_POWER
+    }
+    override fun run(robot: Robot): Boolean {
+        return runtime.seconds() < maxTime
+    }
+    override fun stop(robot: Robot) {}
 }
 class IntakeTransfer(val maxTime: Double): State {
     val runtime = ElapsedTime()

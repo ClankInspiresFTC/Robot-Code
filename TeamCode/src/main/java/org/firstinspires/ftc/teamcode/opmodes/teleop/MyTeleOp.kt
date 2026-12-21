@@ -52,7 +52,9 @@ class MyTeleOp : LinearOpMode() {
                     1.0
                 );
 
-            robot.setDrive(direction - robot.imu.robotYawPitchRollAngles.getYaw(AngleUnit.RADIANS), speed, turnSpeed);
+            robot.pinpoint.update()
+            val currentHeading = robot.pinpoint.getHeading(AngleUnit.RADIANS)
+            robot.setDrive(direction - currentHeading, speed, turnSpeed);
 
             /////////// END OF DRIVE CODE!
 
@@ -83,9 +85,9 @@ class MyTeleOp : LinearOpMode() {
 
             //////////////////// SHOOTER CODE / OUTTAKE CODE
             if (lTrigger.toDouble()>0 || lTrigger2.toDouble() > 0) {
-                robot.shootBalls(10.0);
+                robot.shootBalls(1700.0);
             }else{
-                robot.stopShooter()
+                robot.shootBalls(0.0)
             }
 
             //////////////////// INTAKE CODE
@@ -130,7 +132,7 @@ class MyTeleOp : LinearOpMode() {
                 robot.transfer.power = 0.6;
             }
             else if(gamepad1.dpad_left || gamepad2.dpad_left){
-                robot.imu.resetYaw()
+                robot.pinpoint.resetPosAndIMU()
             }
             else if(rBumper || rBumper2){
                 robot.transfer.power = -0.6;

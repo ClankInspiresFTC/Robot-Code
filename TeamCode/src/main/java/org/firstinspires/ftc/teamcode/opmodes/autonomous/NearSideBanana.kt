@@ -9,8 +9,9 @@ import org.firstinspires.ftc.teamcode.statemachine.states.Intake
 import org.firstinspires.ftc.teamcode.statemachine.states.MoveFlower
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.statemachine.states.Shoot
-import org.firstinspires.ftc.teamcode.statemachine.states.SpinUpShooter
 import org.firstinspires.ftc.teamcode.statemachine.StateMachine
+import org.firstinspires.ftc.teamcode.statemachine.states.IntakeNoTurnOff
+import org.firstinspires.ftc.teamcode.statemachine.states.ShooterNoTurnOff
 import kotlin.math.PI
 
 //import com.arcrobotics.ftclib.geometry.Pose2d
@@ -41,22 +42,24 @@ class NearSideBanana : LinearOpMode() {
         StateMachine(
             robot, 29.0, arrayOf(
                 //shoot
-                SpinUpShooter(0.77, 0.9),
+                ShooterNoTurnOff(0.77, 0.9),
                 Shoot(0.8, 1.5),
                 //move down flower servo
-                DriveWithOdometry(103.0, 90.0, PI * 0.6),
+                DriveWithOdometry(103.0, 90.0, PI * 0.5),
                 MoveFlower(1.0, 2.0),
 
                 //push into flower
                 DriveWithNoOdometry(1.0, 0.5),
-                Intake(2.0),
+                IntakeNoTurnOff(2.0),
                 //go to the flower on opposite side
                 DriveWithOdometry(141.0,-14.0,0.0),
+                Intake(0.0),
                 DriveWithOdometry(286.248,-46.36,0.0),
                 DriveWithNoOdometry(1.0, 0.5),
-                Intake(2.0),
+                IntakeNoTurnOff(2.0),
                 DriveWithOdometry(328.27,8.94,PI),
-                SpinUpShooter(0.77, 0.9),
+                Intake(0.0),
+                ShooterNoTurnOff(0.77, 0.9),
                 Shoot(0.8,1.5)
 
                 )
