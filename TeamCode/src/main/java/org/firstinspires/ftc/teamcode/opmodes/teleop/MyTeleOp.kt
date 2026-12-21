@@ -125,8 +125,12 @@ class MyTeleOp : LinearOpMode() {
             telemetry.update()
 
             //////////////////// TRANSFER CODE
+
             if(lBumper || lBumper2){
                 robot.transfer.power = 0.6;
+            }
+            else if(gamepad1.dpad_left || gamepad2.dpad_left){
+                robot.imu.resetYaw()
             }
             else if(rBumper || rBumper2){
                 robot.transfer.power = -0.6;
