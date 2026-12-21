@@ -435,6 +435,10 @@ Robot(
     var oldPosition = 0;
     fun shootBalls(wantSpeed : Double) {
         val kSpeed = 0.01;
+        if (wantSpeed<=0.0){
+            shooter.power = 0.0
+            return
+        }
 
         val runtime = ElapsedTime()
         val pos = shooter.currentPosition
