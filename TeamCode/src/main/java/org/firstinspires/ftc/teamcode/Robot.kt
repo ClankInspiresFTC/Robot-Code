@@ -6,6 +6,7 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection
 import com.qualcomm.robotcore.hardware.CRServo
 import com.qualcomm.robotcore.hardware.DcMotor
+import com.qualcomm.robotcore.hardware.DcMotorEx
 import com.qualcomm.robotcore.hardware.DcMotorSimple
 import com.qualcomm.robotcore.hardware.HardwareMap
 import com.qualcomm.robotcore.hardware.IMU
@@ -37,7 +38,7 @@ Robot(
     val intake = hardwareMap.dcMotor.get("intake")
 
     val imu: IMU = hardwareMap.get(IMU::class.java, "imu")
-    val shooter: DcMotor = hardwareMap.dcMotor.get("shooter")
+    val shooter: DcMotorEx = hardwareMap.get(DcMotorEx::class.java, "shooter")
 
     val transfer: DcMotor = hardwareMap.dcMotor.get("transfer")
     val flower: CRServo = hardwareMap.get(CRServo::class.java, "flower");
@@ -429,7 +430,7 @@ Robot(
     fun intakeReverseTrigger() {
         intake.power = -0.5
     }
-    fun shootBalls(power: Double) {
-        shooter.power = power
+    fun shootBalls() {
+        shooter.velocity = 50.0
     }
 }
