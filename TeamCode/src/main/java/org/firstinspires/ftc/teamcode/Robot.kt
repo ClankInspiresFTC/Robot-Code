@@ -433,6 +433,7 @@ Robot(
 
 
     var oldPosition = 0;
+    var oldTime = 0.0;
     fun shootBalls(wantSpeed : Double) {
         val kSpeed = 0.01;
         if (wantSpeed<=0.0){
@@ -440,12 +441,16 @@ Robot(
             return
         }
 
-        val runtime = ElapsedTime()
         val pos = shooter.currentPosition
+        val seconds = runtime.seconds()
 
-        val speed = (pos-oldPosition).toDouble() / runtime.seconds()
-        oldPosition=pos
-        val wantAcceleration = (wantSpeed - speed) / runtime.seconds();
+        val speed = (pos - oldPosition).toDouble() / (seconds - oldTime)
+
+        oldPosition = pos
+        oldTime = seconds
+
+        val wantAcceleration = (wantSpeed - speed) / (seconds - oldTime)
+
 
         shooter.power = wantAcceleration * kSpeed
 
