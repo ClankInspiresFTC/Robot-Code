@@ -451,7 +451,9 @@ Robot(
 
         val wantAcceleration = (wantSpeed - speed) / (seconds - oldTime)
 
-
+        if(wantAcceleration<=0.0){
+            return
+        }
         shooter.power = wantAcceleration * kSpeed
 
     }
