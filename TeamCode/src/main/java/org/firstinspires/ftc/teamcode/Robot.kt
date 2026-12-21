@@ -430,7 +430,14 @@ Robot(
     fun intakeReverseTrigger() {
         intake.power = -0.5
     }
-    fun shootBalls() {
-        shooter.velocity = 5000.0
+    fun shootBalls(power: Double) {
+        if(power != 0.0){
+            shooter.velocity = 5000.0
+        }
+        else{
+            shooter.velocity=0.0
+        }
+
+
     }
 }
