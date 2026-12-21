@@ -61,9 +61,6 @@ class NearSide : LinearOpMode() {
                 DriveWithOdometry(100.0, 90.0, 0.0),
                 DriveWithOdometry(180.0, 110.0, 0.0),
 
-                )
-        ).runBlocking()
-
-
+                )).runBlocking()
     }
 }
