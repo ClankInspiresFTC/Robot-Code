@@ -430,14 +430,23 @@ Robot(
     fun intakeReverseTrigger() {
         intake.power = -0.5
     }
-    fun shootBalls(power: Double) {
-        if(power != 0.0){
-            shooter.velocity = 5000.0
-        }
-        else{
-            shooter.velocity=0.0
-        }
 
 
+    var oldPosition = 0;
+    fun shootBalls(wantSpeed : Double) {
+        val kSpeed = 0.01;
+
+        val runtime = ElapsedTime()
+        val pos = shooter.currentPosition
+
+        val speed = (pos-oldPosition).toDouble() / runtime.seconds()
+        oldPosition=pos
+        val wantAcceleration = (wantSpeed - speed) / runtime.seconds();
+
+        shooter.power = wantAcceleration * kSpeed
+
+    }
+    fun stopShooter(){
+        shooter.power = 0.0
     }
 }
